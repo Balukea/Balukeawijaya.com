@@ -1,0 +1,52 @@
+---
+import { firmCopy, routeMap, type Locale } from '../../data/site';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const hero = firmCopy[lang].hero;
+const contactHref = routeMap[lang].contact;
+const imgAlt =
+  lang === 'id'
+    ? 'Perspektif arsitektur gedung perkantoran di kawasan bisnis Jakarta Selatan'
+    : 'Architectural upward view of commercial office towers in Jakarta business district';
+---
+
+<section class="relative min-h-[90dvh] w-full flex items-end overflow-hidden bg-[#141413]">
+  <img
+    src="/images/gedung2.jpg"
+    fetchpriority="high"
+    width="1600"
+    height="1067"
+    alt={imgAlt}
+    class="absolute inset-0 h-full w-full object-cover object-center"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute inset-0"
+    style="background: linear-gradient(180deg, rgba(18, 18, 17, 0.82) 0%, rgba(18, 18, 17, 0.56) 40%, rgba(18, 18, 17, 0.78) 74%, rgba(18, 18, 17, 0.92) 100%);"
+  ></div>
+
+  <div class="relative z-10 w-full mx-auto max-w-[1200px] px-5 sm:px-8 pt-28 pb-16 sm:pb-20 md:pb-24">
+    <div class="max-w-[44rem] space-y-6">
+      <span class="editorial-rule-short editorial-enter" aria-hidden="true"></span>
+      <h1 class="editorial-enter editorial-delay-1 font-serif text-[clamp(2.375rem,1.75rem+2.5vw,3.75rem)] leading-[1.08] tracking-[-0.025em] text-white font-normal">
+        {hero.headline}
+      </h1>
+      <p class="editorial-enter editorial-delay-2 text-[clamp(1.0625rem,0.95rem+0.4vw,1.25rem)] leading-[1.55] text-white/92 max-w-[54ch]">
+        {hero.subheadline}
+      </p>
+      <div class="pt-2 editorial-enter editorial-delay-3">
+        <a
+          href={contactHref}
+          class="inline-flex items-center gap-3 px-6 py-3.5 bg-crimson hover:bg-crimson-hover text-white text-[length:var(--text-body)] font-medium border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <span>{hero.primaryCta}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

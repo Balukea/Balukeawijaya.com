@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PartnersPageContent from '../../components/sections/PartnersPageContent.astro';
+import { firmCopy } from '../../data/site';
+---
+
+<BaseLayout
+  lang="en"
+  title="Partners & Firm Leadership | Balukea Wijaya & Partners"
+  description={firmCopy.en.about.lead}
+  transparentHeader={false}
+  alternateUrl="/partner"
+>
+  <PartnersPageContent lang="en" />
+</BaseLayout>

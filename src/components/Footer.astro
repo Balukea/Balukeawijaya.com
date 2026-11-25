@@ -1,0 +1,123 @@
+---
+export interface Props {
+  lang?: 'id' | 'en';
+}
+
+const { lang = 'id' } = Astro.props;
+
+const year = new Date().getFullYear();
+
+const copy =
+  lang === 'id'
+    ? {
+        motto: 'Personal · Strategis · Terukur',
+        navHeading: 'Navigasi',
+        officeHeading: 'Kantor Jakarta',
+        contactHeading: 'Konsultasi Langsung',
+        rights: 'Seluruh hak dilindungi.',
+        links: [
+          { label: 'Tentang Kami', href: '/tentang' },
+          { label: 'Layanan', href: '/layanan' },
+          { label: 'Partner', href: '/partner' },
+          { label: 'Berita', href: '/berita' },
+          { label: 'Kontak', href: '/kontak' },
+        ],
+      }
+    : {
+        motto: 'Personal · Strategic · Measurable',
+        navHeading: 'Navigation',
+        officeHeading: 'Jakarta Office',
+        contactHeading: 'Direct Contact',
+        rights: 'All rights reserved.',
+        links: [
+          { label: 'About Us', href: '/en/about-us' },
+          { label: 'Services', href: '/en/services' },
+          { label: 'Partners', href: '/en/partners' },
+          { label: 'News', href: '/en/news' },
+          { label: 'Contact', href: '/en/contact' },
+        ],
+      };
+---
+
+<footer class="bg-stone border-t border-hairline editorial-rule">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8 pt-8 pb-5 md:pt-9 md:pb-6">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+      <div class="md:col-span-4 space-y-2.5">
+        <div>
+          <img
+            src="/images/logo.png"
+            alt="Balukea Wijaya & Partners"
+            width="803"
+            height="276"
+            class="h-14 sm:h-16 w-auto object-contain"
+          />
+        </div>
+        <p class="text-[0.875rem] font-medium text-crimson">
+          {copy.motto}
+        </p>
+      </div>
+
+      <div class="md:col-span-2 space-y-2.5">
+        <h2 class="font-sans text-[0.875rem] font-semibold text-ink tracking-normal">
+          {copy.navHeading}
+        </h2>
+        <ul class="space-y-1.5 text-[0.875rem] text-ink-secondary">
+          {
+            copy.links.map((link) => (
+              <li>
+                <a href={link.href} class="hover:text-crimson">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5">
+        <h2 class="font-sans text-[0.875rem] font-semibold text-ink tracking-normal">
+          {copy.officeHeading}
+        </h2>
+        <address class="not-italic text-[0.875rem] text-ink-secondary leading-snug">
+          Menara 165 Lt. 4 Kav. 1<br />
+          Jln. TB Simatupang, Cilandak Timur<br />
+          Pasar Minggu, Jakarta Selatan<br />
+          DKI Jakarta, Indonesia
+        </address>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5">
+        <h2 class="font-sans text-[0.875rem] font-semibold text-ink tracking-normal">
+          {copy.contactHeading}
+        </h2>
+        <ul class="space-y-1.5 text-[0.875rem] text-ink-secondary">
+          <li>
+            <a href="tel:+622150812001" class="hover:text-crimson">
+              021-50812001 (EXT. 706)
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://wa.me/6282113728594"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-crimson"
+            >
+              WhatsApp: 0821-1372-8594
+            </a>
+          </li>
+          <li>
+            <a href="mailto:info@balukeawijaya.com" class="hover:text-crimson whitespace-nowrap">
+              info@balukeawijaya.com
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-6 pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[0.875rem] text-ink-muted">
+      <p>&copy; {year} Balukea Wijaya &amp; Partners. {copy.rights}</p>
+      <p>Jakarta Selatan, Indonesia</p>
+    </div>
+  </div>
+</footer>

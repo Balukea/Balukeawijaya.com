@@ -1,0 +1,102 @@
+---
+import PageBanner from '../PageBanner.astro';
+import { firmCopy, firmMeta, managingPartner, routeMap, type Locale } from '../../data/site';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const sections = firmCopy[lang].sections;
+const contactHref = routeMap[lang].contact;
+const pageTitle = lang === 'id' ? 'Partner' : 'Partners';
+const portraitSrc = managingPartner.portrait ?? '/images/partners/rizcki-balukea.jpg';
+---
+
+<PageBanner title={pageTitle} lang={lang} />
+
+<section class="bg-bg">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8 py-14 md:py-20">
+    <article data-reveal class="bg-card border border-hairline p-7 sm:p-10 lg:p-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start pb-8 border-b border-hairline">
+        <div class="md:col-span-5 lg:col-span-4 space-y-4">
+          <div class="w-full max-w-[260px] overflow-hidden border border-hairline bg-surface">
+            <img
+              src={portraitSrc}
+              alt={managingPartner.name}
+              width="676"
+              height="796"
+              fetchpriority="high"
+              class="w-full aspect-[4/5] object-cover object-top block"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <h2 class="font-serif text-[length:var(--text-heading)] font-normal tracking-[-0.02em] text-ink">
+              {managingPartner.name}
+            </h2>
+            <p class="text-[length:var(--text-sm)] font-medium text-crimson">
+              {managingPartner.role[lang]}
+            </p>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 lg:col-span-8">
+          <dl class="space-y-5 text-[length:var(--text-sm)]">
+            <div>
+              <dt class="font-semibold text-ink">
+                {lang === 'id' ? 'Bahasa Kerja' : 'Working Languages'}
+              </dt>
+              <dd class="text-ink-secondary mt-1">{managingPartner.languages[lang]}</dd>
+            </div>
+            <div class="pt-4 border-t border-hairline">
+              <dt class="font-semibold text-ink">
+                {lang === 'id' ? 'Kantor' : 'Office'}
+              </dt>
+              <dd class="text-ink-secondary mt-1">
+                {firmMeta.address.building}, {firmMeta.address.city}
+              </dd>
+            </div>
+            <div class="pt-4 border-t border-hairline">
+              <dt class="font-semibold text-ink">
+                {lang === 'id' ? 'Fokus Praktik Utama' : 'Primary Focus'}
+              </dt>
+              <dd class="mt-2">
+                <ul class="space-y-2 text-ink-secondary list-disc pl-4">
+                  {managingPartner.focusAreas[lang].map((area) => <li>{area}</li>)}
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="pt-8 space-y-5">
+        <h3 class="text-[length:var(--text-sm)] font-semibold text-ink">
+          {lang === 'id' ? 'Profil Praktik' : 'Practice Profile'}
+        </h3>
+        <div class="space-y-4 text-[length:var(--text-body)] text-ink-secondary leading-relaxed max-w-[65ch]">
+          {managingPartner.bio[lang].map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="pt-5 border-t border-hairline flex flex-wrap items-center gap-6">
+          <a
+            href={contactHref}
+            class="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-crimson hover:text-crimson-hover underline underline-offset-4 decoration-hairline hover:decoration-crimson"
+          >
+            <span>{lang === 'id' ? 'Jadwalkan konsultasi' : 'Schedule a consultation'}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href={firmMeta.contact.companyProfilePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-ink-secondary hover:text-crimson"
+          >
+            <span>{sections.downloadProfile}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

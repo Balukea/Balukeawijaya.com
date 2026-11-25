@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactPageContent from '../components/sections/ContactPageContent.astro';
+import { firmCopy } from '../data/site';
+---
+
+<BaseLayout
+  lang="id"
+  title="Hubungi Kami | Balukea Wijaya & Partners"
+  description={firmCopy.id.sections.contactIntro}
+  transparentHeader={false}
+  alternateUrl="/en/contact"
+>
+  <ContactPageContent lang="id" />
+</BaseLayout>

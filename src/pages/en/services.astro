@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicesPageContent from '../../components/sections/ServicesPageContent.astro';
+import { firmCopy } from '../../data/site';
+---
+
+<BaseLayout
+  lang="en"
+  title="Services & Practices | Balukea Wijaya & Partners"
+  description={firmCopy.en.sections.servicesIntro}
+  transparentHeader={false}
+  alternateUrl="/layanan"
+>
+  <ServicesPageContent lang="en" />
+</BaseLayout>

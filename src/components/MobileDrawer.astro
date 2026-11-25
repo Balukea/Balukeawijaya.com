@@ -1,0 +1,365 @@
+---
+export interface Props {
+  lang?: 'id' | 'en';
+  alternateUrl?: string;
+}
+
+const { lang = 'id', alternateUrl } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const normalizedPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+
+const navItems =
+  lang === 'id'
+    ? [
+        { label: 'Tentang Kami', href: '/tentang' },
+        { label: 'Layanan', href: '/layanan' },
+        { label: 'Partner', href: '/partner' },
+        { label: 'Berita', href: '/berita' },
+        { label: 'Kontak', href: '/kontak' },
+      ]
+    : [
+        { label: 'About Us', href: '/en/about-us' },
+        { label: 'Services', href: '/en/services' },
+        { label: 'Partners', href: '/en/partners' },
+        { label: 'News', href: '/en/news' },
+        { label: 'Contact', href: '/en/contact' },
+      ];
+
+const isActive = (href: string) => {
+  return normalizedPath === href || normalizedPath.startsWith(`${href}/`);
+};
+
+const idToEnMap: Record<string, string> = {
+  '/': '/en',
+  '/tentang': '/en/about-us',
+  '/layanan': '/en/services',
+  '/partner': '/en/partners',
+  '/berita': '/en/news',
+  '/kontak': '/en/contact',
+};
+
+const enToIdMap: Record<string, string> = {
+  '/en': '/',
+  '/en/about-us': '/tentang',
+  '/en/services': '/layanan',
+  '/en/partners': '/partner',
+  '/en/news': '/berita',
+  '/en/contact': '/kontak',
+};
+
+const mapToId = (path: string) => {
+  if (enToIdMap[path]) return enToIdMap[path];
+  if (path.startsWith('/en/news/')) return path.replace(/^\/en\/news\//, '/berita/');
+  return path.replace(/^\/en/, '') || '/';
+};
+
+const mapToEn = (path: string) => {
+  if (idToEnMap[path]) return idToEnMap[path];
+  if (path.startsWith('/berita/')) return path.replace(/^\/berita\//, '/en/news/');
+  return path === '/' ? '/en' : `/en${path}`;
+};
+
+const idHref = lang === 'id' ? normalizedPath : alternateUrl ?? mapToId(normalizedPath);
+const enHref = lang === 'en' ? normalizedPath : alternateUrl ?? mapToEn(normalizedPath);
+
+const closeLabel = lang === 'id' ? 'Tutup menu navigasi' : 'Close navigation menu';
+---
+
+<dialog
+  id="mobile-drawer"
+  aria-label={lang === 'id' ? 'Menu navigasi' : 'Navigation menu'}
+  class="mobile-drawer"
+>
+  <div class="drawer-panel flex flex-col justify-between bg-surface text-ink border-r border-hairline editorial-rule">
+    <div>
+      <div class="flex items-center justify-between px-5 h-16 border-b border-hairline bg-surface">
+        <a href={lang === 'en' ? '/en' : '/'} aria-label="Balukea Wijaya & Partners" class="flex items-center shrink-0">
+          <img src="/images/logo.png" alt="Balukea Wijaya & Partners" width="803" height="276" class="h-6 w-auto object-contain" />
+        </a>
+        <button
+          id="drawer-close"
+          type="button"
+          aria-label={closeLabel}
+          class="inline-flex items-center justify-center w-10 h-10 -mr-2 text-ink-secondary hover:text-ink cursor-pointer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19" />
+            <line x1="19" y1="5" x2="5" y2="19" />
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label={lang === 'id' ? 'Navigasi seluler' : 'Mobile navigation'} class="px-5 py-6 bg-surface">
+        <ul class="flex flex-col divide-y divide-hairline">
+          {
+            navItems.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    class:list={[
+                      'drawer-nav-link flex items-center justify-between py-3.5 text-[1rem] font-medium',
+                      active ? 'text-crimson' : 'text-ink hover:text-crimson',
+                    ]}
+                  >
+                    <span>{item.label}</span>
+                    {active && <span class="w-1.5 h-1.5 bg-crimson" aria-hidden="true" />}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div class="px-5 py-6 border-t border-hairline bg-surface">
+      <div class="flex items-center justify-between">
+        <span class="text-[0.875rem] text-ink-muted">
+          {lang === 'id' ? 'Bahasa' : 'Language'}
+        </span>
+        <div class="flex items-center gap-3 text-[0.875rem] font-medium">
+          <a
+            href={idHref}
+            hreflang="id"
+            aria-current={lang === 'id' ? 'true' : undefined}
+            class:list={[lang === 'id' ? 'text-crimson underline decoration-2 underline-offset-4' : 'text-ink-secondary hover:text-ink']}
+          >
+            Indonesia
+          </a>
+          <span aria-hidden="true" class="text-ink-muted">/</span>
+          <a
+            href={enHref}
+            hreflang="en"
+            aria-current={lang === 'en' ? 'true' : undefined}
+            class:list={[lang === 'en' ? 'text-crimson underline decoration-2 underline-offset-4' : 'text-ink-secondary hover:text-ink']}
+          >
+            English
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  @property --drawer-backdrop {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+
+  .mobile-drawer {
+    --drawer-width: min(84vw, 320px);
+    --drawer-backdrop: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    background: transparent;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .mobile-drawer::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-drawer[open] {
+    display: grid;
+    grid-template-columns: var(--drawer-width) 100%;
+  }
+
+  .drawer-panel {
+    width: var(--drawer-width);
+    min-height: 100dvh;
+    overflow-y: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .mobile-drawer::after {
+    content: '';
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-initial-target: nearest;
+  }
+
+  .mobile-drawer::backdrop {
+    background-color: rgb(20 20 19 / calc(var(--drawer-backdrop, 0) * 0.45));
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes drawer-backdrop-fade {
+      from {
+        --drawer-backdrop: 1;
+      }
+      to {
+        --drawer-backdrop: 0;
+      }
+    }
+
+    .mobile-drawer[open] {
+      scroll-timeline-name: --drawer-scroll;
+      scroll-timeline-axis: inline;
+      animation: drawer-backdrop-fade linear both;
+      animation-timeline: --drawer-scroll;
+    }
+  }
+</style>
+
+<script>
+  const setupMobileDrawer = () => {
+    const drawer = document.getElementById('mobile-drawer') as HTMLDialogElement | null;
+    const openBtn = document.getElementById('drawer-open') as HTMLButtonElement | null;
+    const closeBtn = document.getElementById('drawer-close') as HTMLButtonElement | null;
+    const panel = drawer?.querySelector('.drawer-panel') as HTMLElement | null;
+
+    if (!drawer || !openBtn || !panel) return;
+    if (drawer.dataset.initialized === 'true') return;
+    drawer.dataset.initialized = 'true';
+
+    const prefersReducedMotion = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const supportsScrollTimeline = CSS.supports('animation-timeline: scroll()');
+    const supportsScrollInitialTarget = CSS.supports('scroll-initial-target', 'nearest');
+
+    let isOpening = false;
+    let hasEnteredViewport = false;
+    let scrollRaf = 0;
+
+    const syncFallbackBackdrop = () => {
+      if (supportsScrollTimeline) return;
+      const panelWidth = panel.getBoundingClientRect().width || 1;
+      const progress = 1 - Math.min(1, Math.max(0, drawer.scrollLeft / panelWidth));
+      drawer.style.setProperty('--drawer-backdrop', progress.toFixed(3));
+    };
+
+    if (!supportsScrollTimeline) {
+      drawer.addEventListener(
+        'scroll',
+        () => {
+          if (scrollRaf) return;
+          scrollRaf = requestAnimationFrame(() => {
+            scrollRaf = 0;
+            syncFallbackBackdrop();
+          });
+        },
+        { passive: true },
+      );
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            isOpening = false;
+            hasEnteredViewport = true;
+            openBtn.setAttribute('aria-expanded', 'true');
+            syncFallbackBackdrop();
+          } else if (!isOpening && hasEnteredViewport && drawer.open) {
+            hasEnteredViewport = false;
+            drawer.close();
+          }
+        }
+      },
+      {
+        root: drawer,
+        threshold: 0.05,
+      },
+    );
+
+    observer.observe(panel);
+
+    const openDrawer = () => {
+      if (drawer.open) return;
+      isOpening = true;
+      hasEnteredViewport = false;
+
+      if (prefersReducedMotion()) {
+        drawer.showModal();
+        drawer.scrollTo({ left: 0, behavior: 'instant' });
+        isOpening = false;
+        hasEnteredViewport = true;
+        openBtn.setAttribute('aria-expanded', 'true');
+        syncFallbackBackdrop();
+        return;
+      }
+
+      // Disable snap during initial off-screen jump so the browser commits the closed scroll offset before animating in
+      drawer.style.scrollSnapType = 'none';
+      drawer.showModal();
+
+      const closedLeft = panel.getBoundingClientRect().width || drawer.scrollWidth;
+      if (!supportsScrollInitialTarget || drawer.scrollLeft < closedLeft - 2) {
+        drawer.scrollLeft = closedLeft;
+      }
+      // Force layout at closed offset before scheduling the smooth slide-in
+      void drawer.offsetWidth;
+      syncFallbackBackdrop();
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          drawer.style.scrollSnapType = '';
+          drawer.scrollTo({ left: 0, behavior: 'smooth' });
+        });
+      });
+    };
+
+    const closeDrawer = () => {
+      if (!drawer.open) return;
+      isOpening = false;
+      if (prefersReducedMotion()) {
+        hasEnteredViewport = false;
+        drawer.close();
+        return;
+      }
+      const closedLeft = panel.getBoundingClientRect().width || drawer.scrollWidth;
+      drawer.scrollTo({ left: closedLeft, behavior: 'smooth' });
+    };
+
+    openBtn.addEventListener('click', openDrawer);
+    closeBtn?.addEventListener('click', closeDrawer);
+
+    // Click on the ::after dismiss area (target is the dialog element itself)
+    drawer.addEventListener('click', (event) => {
+      if (event.target === drawer) {
+        closeDrawer();
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (drawer.open) {
+          isOpening = false;
+          hasEnteredViewport = false;
+          drawer.close();
+        }
+      });
+    });
+
+    drawer.addEventListener('close', () => {
+      isOpening = false;
+      hasEnteredViewport = false;
+      drawer.style.scrollSnapType = '';
+      openBtn.setAttribute('aria-expanded', 'false');
+      if (!supportsScrollTimeline) {
+        drawer.style.setProperty('--drawer-backdrop', '0');
+      }
+      openBtn.focus();
+    });
+  };
+
+  setupMobileDrawer();
+  document.addEventListener('astro:page-load', setupMobileDrawer);
+</script>

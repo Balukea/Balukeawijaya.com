@@ -1,0 +1,126 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import PageBanner from '../PageBanner.astro';
+import { routeMap, type Locale } from '../../data/site';
+
+export interface Props {
+  lang: Locale;
+  entry: CollectionEntry<'news'>;
+  pairedUrl?: string;
+}
+
+const { lang, entry, pairedUrl } = Astro.props;
+const { Content } = await render(entry);
+const newsBase = routeMap[lang].news;
+const contactHref = routeMap[lang].contact;
+const newsLabel = lang === 'id' ? 'Berita' : 'News';
+
+const dateFormatter = new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-US', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const formattedDate = dateFormatter.format(entry.data.publishedAt);
+---
+
+<article class="bg-surface">
+  <PageBanner
+    title={entry.data.title}
+    lang={lang}
+    trail={[{ label: newsLabel, href: newsBase }]}
+  />
+
+  <header class="bg-surface">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 py-10 md:py-12 space-y-6">
+      <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed max-w-[65ch]">
+        {entry.data.subtitle}
+      </p>
+
+      <div class="pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[length:var(--text-sm)] text-ink-muted">
+        <div class="space-y-1">
+          <p class="text-ink font-medium">
+            {entry.data.author} <span class="font-normal text-ink-muted">({entry.data.authorRole})</span>
+          </p>
+          <p>{entry.data.practiceArea}</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 tabular-nums">
+          <time datetime={entry.data.publishedAt.toISOString().slice(0, 10)}>
+            {formattedDate}
+          </time>
+          <span aria-hidden="true">·</span>
+          <span>{entry.data.readingTime}</span>
+          {
+            pairedUrl && (
+              <>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={pairedUrl}
+                  hreflang={lang === 'id' ? 'en' : 'id'}
+                  class="font-medium text-crimson hover:text-crimson-hover underline underline-offset-4 decoration-hairline hover:decoration-crimson"
+                >
+                  {lang === 'id' ? 'Read English version' : 'Baca versi Bahasa Indonesia'}
+                </a>
+              </>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-8 space-y-10">
+      <div class="editorial-prose">
+        <Content />
+      </div>
+
+      {
+        entry.data.tags.length > 0 && (
+          <div class="pt-6 border-t border-hairline text-[length:var(--text-sm)] text-ink-muted">
+            <span class="font-semibold text-ink">
+              {lang === 'id' ? 'Topik terkait: ' : 'Related topics: '}
+            </span>
+            <span>{entry.data.tags.join(', ')}</span>
+          </div>
+        )
+      }
+
+      <div class="pt-2">
+        <a
+          href={newsBase}
+          class="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-ink-secondary hover:text-crimson"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>{lang === 'id' ? 'Kembali ke daftar Berita' : 'Back to all News'}</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="lg:col-span-4 space-y-6">
+      <div class="bg-card border border-hairline p-7 space-y-4">
+        <h2 class="font-serif text-[length:var(--text-heading)] font-normal tracking-[-0.02em] text-ink">
+          {lang === 'id' ? 'Diskusikan Topik Ini' : 'Discuss This Briefing'}
+        </h2>
+        <p class="text-[length:var(--text-sm)] text-ink-secondary leading-relaxed">
+          {
+            lang === 'id'
+              ? 'Artikel ini disusun sebagai informasi umum dan bukan merupakan nasihat hukum spesifik. Hubungi tim kami untuk kajian atas situasi perusahaan Anda.'
+              : 'This briefing provides general legal information and does not constitute formal legal advice. Contact our team to assess your specific matter.'
+          }
+        </p>
+        <div class="pt-1">
+          <a
+            href={contactHref}
+            class="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-crimson hover:text-crimson-hover underline underline-offset-4 decoration-hairline hover:decoration-crimson"
+          >
+            <span>{lang === 'id' ? 'Jadwalkan konsultasi' : 'Schedule a consultation'}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</article>

@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NewsIndexContent from '../../../components/sections/NewsIndexContent.astro';
+import { firmCopy } from '../../../data/site';
+
+const entries = (await getCollection('news', ({ data }) => data.lang === 'en')).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
+);
+---
+
+<BaseLayout
+  lang="en"
+  title="News | Balukea Wijaya & Partners"
+  description={firmCopy.en.sections.newsIntro}
+  transparentHeader={false}
+  alternateUrl="/berita"
+>
+  <NewsIndexContent lang="en" entries={entries} />
+</BaseLayout>

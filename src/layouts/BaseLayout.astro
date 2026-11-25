@@ -1,0 +1,156 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileDrawer from '../components/MobileDrawer.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  lang?: 'id' | 'en';
+  transparentHeader?: boolean;
+  headerTone?: 'dark' | 'light';
+  alternateUrl?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = 'Balukea Wijaya & Partners adalah firma hukum dan konsultan hukum di Jakarta Selatan dengan pendekatan personal, strategis, dan terukur.',
+  lang = 'id',
+  transparentHeader = false,
+  headerTone = 'dark',
+  alternateUrl,
+  ogImage = '/images/gedung2.jpg',
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const normalizedPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+
+const idToEnMap: Record<string, string> = {
+  '/': '/en',
+  '/tentang': '/en/about-us',
+  '/layanan': '/en/services',
+  '/partner': '/en/partners',
+  '/berita': '/en/news',
+  '/kontak': '/en/contact',
+};
+
+const enToIdMap: Record<string, string> = {
+  '/en': '/',
+  '/en/about-us': '/tentang',
+  '/en/services': '/layanan',
+  '/en/partners': '/partner',
+  '/en/news': '/berita',
+  '/en/contact': '/kontak',
+};
+
+function mapAlternatePath(path: string, currentLang: 'id' | 'en'): string {
+  if (currentLang === 'id') {
+    if (idToEnMap[path]) return idToEnMap[path];
+    if (path.startsWith('/berita/')) return path.replace(/^\/berita\//, '/en/news/');
+    return path === '/' ? '/en' : `/en${path}`;
+  }
+  if (enToIdMap[path]) return enToIdMap[path];
+  if (path.startsWith('/en/news/')) return path.replace(/^\/en\/news\//, '/berita/');
+  return path.replace(/^\/en/, '') || '/';
+}
+
+const resolvedAlternate = alternateUrl ?? mapAlternatePath(normalizedPath, lang);
+
+const canonicalUrl = new URL(pathname, Astro.site ?? 'https://balukeawijaya.com').toString();
+const alternateFullUrl = new URL(resolvedAlternate, Astro.site ?? 'https://balukeawijaya.com').toString();
+const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://balukeawijaya.com').toString();
+const skipLabel = lang === 'id' ? 'Langsung ke konten utama' : 'Skip to main content';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#EDEDED" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={lang} href={canonicalUrl} />
+    <link rel="alternate" hreflang={lang === 'id' ? 'en' : 'id'} href={alternateFullUrl} />
+    <link rel="alternate" hreflang="x-default" href={lang === 'id' ? canonicalUrl : alternateFullUrl} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-bg text-ink">
+    <a href="#main-content" class="skip-link">{skipLabel}</a>
+
+    <Header
+      lang={lang}
+      transparentHeader={transparentHeader}
+      headerTone={headerTone}
+      alternateUrl={resolvedAlternate}
+    />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+
+    <MobileDrawer lang={lang} alternateUrl={resolvedAlternate} />
+
+    <script is:inline>
+      (() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.documentElement.classList.add('js-reveal');
+
+        const initReveal = () => {
+          const targets = Array.from(document.querySelectorAll('[data-reveal]'));
+          if (!targets.length) return;
+
+          const vh = window.innerHeight || 900;
+          const observer = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.setAttribute('data-reveal', 'visible');
+                  observer.unobserve(entry.target);
+                }
+              }
+            },
+            { rootMargin: '0px 0px -32px 0px', threshold: 0.04 },
+          );
+
+          for (const el of targets) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < vh * 0.96) {
+              el.setAttribute('data-reveal', 'visible');
+            } else {
+              observer.observe(el);
+            }
+          }
+        };
+
+        initReveal();
+        document.addEventListener('astro:page-load', initReveal);
+      })();
+    </script>
+  </body>
+</html>

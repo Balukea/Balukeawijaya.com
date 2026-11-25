@@ -1,0 +1,41 @@
+---
+import { firmCopy, routeMap, type Locale } from '../../data/site';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const about = firmCopy[lang].about;
+const sections = firmCopy[lang].sections;
+const aboutHref = routeMap[lang].about;
+---
+
+<section class="bg-bg">
+  <div data-reveal class="mx-auto max-w-[1200px] px-5 sm:px-8 py-16 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+    <div class="lg:col-span-4 space-y-3">
+      <span class="editorial-rule-short" aria-hidden="true"></span>
+      <h2 class="font-serif text-[length:var(--text-heading)] font-normal tracking-[-0.02em] text-ink">
+        {sections.homeAboutTitle}
+      </h2>
+    </div>
+
+    <div class="lg:col-span-8 space-y-5 max-w-[65ch]">
+      <p class="text-[length:var(--text-body)] text-ink leading-relaxed font-medium">
+        {about.lead}
+      </p>
+      <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed">
+        {about.body[0]}
+      </p>
+      <div class="pt-1">
+        <a
+          href={aboutHref}
+          class="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-crimson hover:text-crimson-hover underline underline-offset-4 decoration-hairline hover:decoration-crimson"
+        >
+          <span>{sections.viewAboutPage}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

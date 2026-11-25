@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { firmCopy, routeMap, type Locale } from '../../data/site';
+
+export interface Props {
+  lang: Locale;
+  entries: CollectionEntry<'news'>[];
+}
+
+const { lang, entries } = Astro.props;
+const copy = firmCopy[lang].sections;
+const newsBase = routeMap[lang].news;
+
+const dateFormatter = new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-US', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<section class="bg-surface">
+  <div data-reveal class="mx-auto max-w-[1200px] px-5 sm:px-8 py-16 md:py-20">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-10 border-b border-hairline">
+      <div class="max-w-[42rem] space-y-3">
+        <span class="editorial-rule-short" aria-hidden="true"></span>
+        <h2 class="font-serif text-[length:var(--text-heading)] font-normal tracking-[-0.02em] text-ink">
+          {copy.newsTitle}
+        </h2>
+        <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed">
+          {copy.newsIntro}
+        </p>
+      </div>
+      <a
+        href={newsBase}
+        class="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-crimson hover:text-crimson-hover underline underline-offset-4 decoration-hairline hover:decoration-crimson shrink-0"
+      >
+        <span>{copy.viewAllNews}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-hairline pt-2">
+      {
+        entries.map((entry, idx) => {
+          const href = `${newsBase}/${entry.data.urlSlug}`;
+          const formattedDate = dateFormatter.format(entry.data.publishedAt);
+          return (
+            <article
+              class:list={[
+                'py-8 flex flex-col justify-between gap-5',
+                idx === 0 ? 'md:pr-8' : idx === 1 ? 'md:px-8' : 'md:pl-8',
+              ]}
+            >
+              <div class="space-y-3">
+                <p class="text-[length:var(--text-sm)] text-ink-muted tabular-nums">
+                  <time datetime={entry.data.publishedAt.toISOString().slice(0, 10)}>
+                    {formattedDate}
+                  </time>
+                  <span aria-hidden="true"> · </span>
+                  <span>{entry.data.readingTime}</span>
+                </p>
+                <h3 class="font-serif text-[length:var(--text-heading)] font-normal leading-[1.3] tracking-[-0.015em] text-ink">
+                  <a href={href} class="hover:text-crimson focus-visible:outline-crimson">
+                    {entry.data.title}
+                  </a>
+                </h3>
+                <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed">
+                  {entry.data.subtitle}
+                </p>
+              </div>
+              <div class="pt-2 space-y-2">
+                <p class="text-[length:var(--text-sm)] text-ink-muted">
+                  {entry.data.practiceArea}
+                </p>
+                <a
+                  href={href}
+                  class="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-crimson hover:text-crimson-hover"
+                >
+                  <span>{lang === 'id' ? 'Baca selengkapnya' : 'Read briefing'}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

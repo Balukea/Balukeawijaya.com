@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutPageContent from '../components/sections/AboutPageContent.astro';
+import { firmCopy } from '../data/site';
+---
+
+<BaseLayout
+  lang="id"
+  title="Tentang Kami | Balukea Wijaya & Partners"
+  description={firmCopy.id.about.lead}
+  transparentHeader={false}
+  alternateUrl="/en/about-us"
+>
+  <AboutPageContent lang="id" />
+</BaseLayout>

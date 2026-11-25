@@ -1,0 +1,585 @@
+---
+import PageBanner from '../PageBanner.astro';
+import { firmCopy, firmMeta, practicePillars, type Locale } from '../../data/site';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = firmCopy[lang].sections;
+
+const labels =
+  lang === 'id'
+    ? {
+        heading: copy.contactTitle,
+        intro: copy.contactIntro,
+        officeHeading: 'Kantor Jakarta Selatan',
+        directHeading: 'Saluran Langsung',
+        phoneLabel: 'Telepon Kantor',
+        whatsappLabel: 'WhatsApp',
+        emailLabel: 'Surel',
+        officeHoursLabel: 'Jam Konsultasi',
+        officeHoursValue: 'Senin sampai Jumat, 09.00 - 17.30 WIB (dengan janji temu)',
+        mapsLabel: 'Lihat di Google Maps',
+        formHeading: 'Formulir Permohonan Konsultasi',
+        formLead:
+          'Lengkapi ringkasan kebutuhan hukum Anda. Tim kami meninjau setiap permohonan pada hari kerja.',
+        nameLabel: 'Nama Lengkap',
+        nameHint: 'Masukkan nama lengkap Anda (minimal 2 karakter).',
+        nameErr: 'Mohon isi nama lengkap Anda minimal 2 karakter.',
+        companyLabel: 'Perusahaan atau Institusi (Opsional)',
+        companyHint: 'Nama badan usaha atau organisasi yang Anda wakili.',
+        emailLabelForm: 'Alamat Surel',
+        emailHint: 'Gunakan format surel aktif, misalnya nama@perusahaan.co.id.',
+        emailErr: 'Mohon masukkan alamat surel yang valid.',
+        phoneLabelForm: 'Nomor Telepon atau WhatsApp',
+        phoneHint: 'Gunakan angka 8 hingga 20 digit, misalnya 0821-1372-8594 atau +6282113728594.',
+        phoneErr: 'Mohon masukkan nomor telepon atau WhatsApp yang valid (8 sampai 20 digit).',
+        practiceLabel: 'Bidang Praktik Terkait',
+        practiceHint: 'Pilih pilar hukum yang paling mendekati kebutuhan Anda.',
+        practicePlaceholder: 'Pilih bidang praktik',
+        practiceErr: 'Mohon pilih salah satu bidang praktik.',
+        summaryLabel: 'Ringkasan Kebutuhan Hukum',
+        summaryHint: 'Uraikan konteks perkara atau transaksi secara singkat (minimal 20 karakter).',
+        summaryErr: 'Mohon tuliskan ringkasan kebutuhan Anda minimal 20 karakter.',
+        submitBtn: 'Siapkan Permohonan Konsultasi',
+        resetBtn: 'Atur Ulang Formulir',
+        confirmHeading: 'Ringkasan Konsultasi Siap Dikirim',
+        confirmBody:
+          'Permohonan Anda telah tervalidasi. Karena situs ini bersifat statis tanpa penyimpanan peladen otomatis, lanjutkan pengiriman secara langsung melalui surel atau WhatsApp di bawah ini agar segera ditindaklanjuti.',
+        sendEmailCta: 'Kirim via Surel',
+        sendWaCta: 'Kirim via WhatsApp',
+        errorSummaryPrefix: 'Mohon periksa kembali isian formulir:',
+      }
+    : {
+        heading: copy.contactTitle,
+        intro: copy.contactIntro,
+        officeHeading: 'South Jakarta Office',
+        directHeading: 'Direct Channels',
+        phoneLabel: 'Office Telephone',
+        whatsappLabel: 'WhatsApp',
+        emailLabel: 'Email',
+        officeHoursLabel: 'Consultation Hours',
+        officeHoursValue: 'Monday to Friday, 09:00 - 17:30 WIB (by appointment)',
+        mapsLabel: 'View on Google Maps',
+        formHeading: 'Consultation Request Form',
+        formLead:
+          'Share a brief outline of your legal inquiry. Our team reviews incoming requests on business days.',
+        nameLabel: 'Full Name',
+        nameHint: 'Enter your full name (minimum 2 characters).',
+        nameErr: 'Please enter your full name (at least 2 characters).',
+        companyLabel: 'Company or Organization (Optional)',
+        companyHint: 'Name of the corporate entity or organization you represent.',
+        emailLabelForm: 'Email Address',
+        emailHint: 'Use a valid email format, for example name@company.com.',
+        emailErr: 'Please enter a valid email address.',
+        phoneLabelForm: 'Telephone or WhatsApp Number',
+        phoneHint: 'Enter 8 to 20 digits, for example +6282113728594 or 0821-1372-8594.',
+        phoneErr: 'Please enter a valid telephone or WhatsApp number (8 to 20 digits).',
+        practiceLabel: 'Relevant Practice Area',
+        practiceHint: 'Select the practice pillar closest to your matter.',
+        practicePlaceholder: 'Select a practice area',
+        practiceErr: 'Please select a practice area.',
+        summaryLabel: 'Brief Summary of Matter',
+        summaryHint: 'Provide a concise overview of your dispute or transaction (minimum 20 characters).',
+        summaryErr: 'Please provide a summary of at least 20 characters.',
+        submitBtn: 'Prepare Consultation Request',
+        resetBtn: 'Reset Form',
+        confirmHeading: 'Consultation Summary Ready to Send',
+        confirmBody:
+          'Your request is validated. Because this website runs statically without server-side form storage, please send your prepared inquiry directly via email or WhatsApp below for prompt Partner review.',
+        sendEmailCta: 'Send via Email',
+        sendWaCta: 'Send via WhatsApp',
+        errorSummaryPrefix: 'Please review the following form fields:',
+      };
+---
+
+<PageBanner title={labels.heading} lang={lang} />
+
+<section class="bg-bg">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8 pt-12 md:pt-14">
+    <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed max-w-[65ch]">
+      {labels.intro}
+    </p>
+  </div>
+  <div data-reveal class="mx-auto max-w-[1200px] px-5 sm:px-8 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5 space-y-8">
+      <div class="bg-card border border-hairline p-7 sm:p-8 space-y-6">
+        <div class="space-y-2">
+          <h2 class="font-serif text-[length:var(--text-heading)] font-normal tracking-[-0.02em] text-ink">
+            {labels.officeHeading}
+          </h2>
+          <address class="not-italic text-[length:var(--text-body)] text-ink-secondary leading-relaxed">
+            {firmMeta.address.building}<br />
+            {firmMeta.address.street}<br />
+            {firmMeta.address.city}, {firmMeta.address.country}
+          </address>
+          <p class="pt-1">
+            <a
+              href="https://maps.google.com/?q=Menara+165+Jl.+TB+Simatupang+Jakarta+Selatan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-[length:var(--text-sm)] font-medium text-crimson hover:text-crimson-hover underline underline-offset-4 decoration-hairline hover:decoration-crimson"
+            >
+              <span>{labels.mapsLabel}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </p>
+        </div>
+
+        <dl class="space-y-4 pt-5 border-t border-hairline text-[length:var(--text-sm)]">
+          <div>
+            <dt class="font-semibold text-ink">{labels.phoneLabel}</dt>
+            <dd class="mt-1">
+              <a
+                href={firmMeta.contact.phoneHref}
+                class="text-ink-secondary hover:text-crimson underline underline-offset-4 decoration-hairline hover:decoration-crimson tabular-nums"
+              >
+                {firmMeta.contact.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink">{labels.whatsappLabel}</dt>
+            <dd class="mt-1">
+              <a
+                href={firmMeta.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-ink-secondary hover:text-crimson underline underline-offset-4 decoration-hairline hover:decoration-crimson tabular-nums"
+              >
+                {firmMeta.contact.whatsappDisplay}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink">{labels.emailLabel}</dt>
+            <dd class="mt-1">
+              <a
+                href={firmMeta.contact.emailHref}
+                class="text-ink-secondary hover:text-crimson underline underline-offset-4 decoration-hairline hover:decoration-crimson"
+              >
+                {firmMeta.contact.email}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink">{labels.officeHoursLabel}</dt>
+            <dd class="mt-1 text-ink-secondary">{labels.officeHoursValue}</dd>
+          </div>
+        </dl>
+
+        <div class="pt-5 border-t border-hairline">
+          <a
+            href={firmMeta.contact.companyProfilePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-crimson hover:text-crimson-hover underline underline-offset-4 decoration-hairline hover:decoration-crimson"
+          >
+            <span>{copy.downloadProfile}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7">
+      <div class="bg-card border border-hairline p-7 sm:p-10 space-y-6">
+        <div class="space-y-2 pb-5 border-b border-hairline">
+          <h2 class="font-serif text-[length:var(--text-heading)] font-normal tracking-[-0.02em] text-ink">
+            {labels.formHeading}
+          </h2>
+          <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed">
+            {labels.formLead}
+          </p>
+        </div>
+
+        <div
+          id="form-live-announcer"
+          class="visually-hidden"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+
+        <form id="consultation-form" class="space-y-6">
+          <div class="field-group space-y-1.5">
+            <label for="contact-name" class="block text-[length:var(--text-sm)] font-semibold text-ink">
+              {labels.nameLabel} <span class="text-crimson" aria-hidden="true">*</span>
+            </label>
+            <p id="hint-name" class="hint text-[length:var(--text-sm)] text-ink-muted">
+              {labels.nameHint}
+            </p>
+            <input
+              id="contact-name"
+              name="fullName"
+              type="text"
+              required
+              minlength="2"
+              autocomplete="name"
+              data-error="err-name"
+              aria-describedby="hint-name"
+              aria-invalid="false"
+              class="w-full bg-surface border border-hairline px-3.5 py-2.5 text-[length:var(--text-body)] text-ink focus:outline-none focus:border-ink"
+            />
+            <p id="err-name" class="error-msg">
+              <span role="img" aria-label="Error" class="font-semibold mr-1">!</span>
+              <span>{labels.nameErr}</span>
+            </p>
+          </div>
+
+          <div class="field-group space-y-1.5">
+            <label for="contact-company" class="block text-[length:var(--text-sm)] font-semibold text-ink">
+              {labels.companyLabel}
+            </label>
+            <p id="hint-company" class="hint text-[length:var(--text-sm)] text-ink-muted">
+              {labels.companyHint}
+            </p>
+            <input
+              id="contact-company"
+              name="company"
+              type="text"
+              autocomplete="organization"
+              aria-describedby="hint-company"
+              class="w-full bg-surface border border-hairline px-3.5 py-2.5 text-[length:var(--text-body)] text-ink focus:outline-none focus:border-ink"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="field-group space-y-1.5">
+              <label for="contact-email" class="block text-[length:var(--text-sm)] font-semibold text-ink">
+                {labels.emailLabelForm} <span class="text-crimson" aria-hidden="true">*</span>
+              </label>
+              <p id="hint-email" class="hint text-[length:var(--text-sm)] text-ink-muted">
+                {labels.emailHint}
+              </p>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                data-error="err-email"
+                aria-describedby="hint-email"
+                aria-invalid="false"
+                class="w-full bg-surface border border-hairline px-3.5 py-2.5 text-[length:var(--text-body)] text-ink focus:outline-none focus:border-ink"
+              />
+              <p id="err-email" class="error-msg">
+                <span role="img" aria-label="Error" class="font-semibold mr-1">!</span>
+                <span>{labels.emailErr}</span>
+              </p>
+            </div>
+
+            <div class="field-group space-y-1.5">
+              <label for="contact-phone" class="block text-[length:var(--text-sm)] font-semibold text-ink">
+                {labels.phoneLabelForm} <span class="text-crimson" aria-hidden="true">*</span>
+              </label>
+              <p id="hint-phone" class="hint text-[length:var(--text-sm)] text-ink-muted">
+                {labels.phoneHint}
+              </p>
+              <input
+                id="contact-phone"
+                name="phone"
+                type="tel"
+                required
+                pattern="\+?[0-9][0-9\s\-]{6,18}[0-9]"
+                autocomplete="tel"
+                data-error="err-phone"
+                aria-describedby="hint-phone"
+                aria-invalid="false"
+                class="w-full bg-surface border border-hairline px-3.5 py-2.5 text-[length:var(--text-body)] text-ink tabular-nums focus:outline-none focus:border-ink"
+              />
+              <p id="err-phone" class="error-msg">
+                <span role="img" aria-label="Error" class="font-semibold mr-1">!</span>
+                <span>{labels.phoneErr}</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="field-group space-y-1.5">
+            <label for="contact-practice" class="block text-[length:var(--text-sm)] font-semibold text-ink">
+              {labels.practiceLabel} <span class="text-crimson" aria-hidden="true">*</span>
+            </label>
+            <p id="hint-practice" class="hint text-[length:var(--text-sm)] text-ink-muted">
+              {labels.practiceHint}
+            </p>
+            <select
+              id="contact-practice"
+              name="practiceArea"
+              required
+              data-error="err-practice"
+              aria-describedby="hint-practice"
+              aria-invalid="false"
+              class="w-full bg-surface border border-hairline px-3.5 py-2.5 text-[length:var(--text-body)] text-ink focus:outline-none focus:border-ink"
+            >
+              <option value="">{labels.practicePlaceholder}</option>
+              {
+                practicePillars.map((pillar) => (
+                  <option value={pillar.title[lang]}>{pillar.title[lang]}</option>
+                ))
+              }
+            </select>
+            <p id="err-practice" class="error-msg">
+              <span role="img" aria-label="Error" class="font-semibold mr-1">!</span>
+              <span>{labels.practiceErr}</span>
+            </p>
+          </div>
+
+          <div class="field-group space-y-1.5">
+            <label for="contact-summary" class="block text-[length:var(--text-sm)] font-semibold text-ink">
+              {labels.summaryLabel} <span class="text-crimson" aria-hidden="true">*</span>
+            </label>
+            <p id="hint-summary" class="hint text-[length:var(--text-sm)] text-ink-muted">
+              {labels.summaryHint}
+            </p>
+            <textarea
+              id="contact-summary"
+              name="summary"
+              required
+              minlength="20"
+              rows="5"
+              data-error="err-summary"
+              aria-describedby="hint-summary"
+              aria-invalid="false"
+              class="w-full bg-surface border border-hairline px-3.5 py-2.5 text-[length:var(--text-body)] text-ink focus:outline-none focus:border-ink"
+            ></textarea>
+            <p id="err-summary" class="error-msg">
+              <span role="img" aria-label="Error" class="font-semibold mr-1">!</span>
+              <span>{labels.summaryErr}</span>
+            </p>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              class="px-6 py-3 bg-crimson hover:bg-crimson-hover text-white text-[length:var(--text-body)] font-medium cursor-pointer border border-transparent"
+            >
+              {labels.submitBtn}
+            </button>
+            <button
+              type="reset"
+              class="px-5 py-3 bg-surface hover:bg-stone text-ink-secondary text-[length:var(--text-sm)] font-medium cursor-pointer border border-hairline"
+            >
+              {labels.resetBtn}
+            </button>
+          </div>
+        </form>
+
+        <div
+          id="contact-confirmation"
+          hidden
+          role="status"
+          tabindex="-1"
+          class="border border-hairline bg-card p-6 sm:p-7 space-y-4 focus:outline-none"
+        >
+          <h3 class="font-serif text-[length:var(--text-heading)] font-normal text-ink">
+            {labels.confirmHeading}
+          </h3>
+          <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed">
+            {labels.confirmBody}
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a
+              id="confirm-email-link"
+              href={firmMeta.contact.emailHref}
+              class="inline-flex items-center gap-2 px-5 py-2.5 bg-crimson hover:bg-crimson-hover text-white text-[length:var(--text-sm)] font-medium"
+            >
+              <span>{labels.sendEmailCta}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              id="confirm-wa-link"
+              href={firmMeta.contact.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 bg-surface hover:bg-bg text-ink text-[length:var(--text-sm)] font-medium border border-hairline"
+            >
+              <span>{labels.sendWaCta}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ lang, errorSummaryPrefix: labels.errorSummaryPrefix }}>
+  const setupContactForm = () => {
+    const form = document.getElementById('consultation-form');
+    const announcer = document.getElementById('form-live-announcer');
+    const confirmation = document.getElementById('contact-confirmation');
+    const confirmEmailLink = document.getElementById('confirm-email-link');
+    const confirmWaLink = document.getElementById('confirm-wa-link');
+
+    if (!form || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    const fields = Array.from(form.querySelectorAll('[data-error]'));
+    const supportsUserInvalid =
+      typeof CSS !== 'undefined' &&
+      typeof CSS.supports === 'function' &&
+      CSS.supports('selector(:user-invalid)');
+    const UserInvalidFallback = 'user-invalid-fallback';
+
+    let interacted = new WeakSet();
+    let announceTimer = null;
+
+    const getHintId = (field) => {
+      const described = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+      const errId = field.dataset.error;
+      return described.filter((id) => id !== errId);
+    };
+
+    const syncField = (field, forceShow = false) => {
+      const errId = field.dataset.error;
+      const baseIds = getHintId(field);
+      const isValid = field.validity.valid;
+      const shouldShowError = !isValid && (forceShow || interacted.has(field));
+
+      field.setAttribute('aria-invalid', shouldShowError ? 'true' : 'false');
+
+      if (shouldShowError && errId) {
+        field.setAttribute('aria-describedby', [...baseIds, errId].join(' '));
+      } else if (baseIds.length) {
+        field.setAttribute('aria-describedby', baseIds.join(' '));
+      } else {
+        field.removeAttribute('aria-describedby');
+      }
+
+      if (!supportsUserInvalid) {
+        field.classList.toggle(UserInvalidFallback, shouldShowError);
+      }
+
+      return shouldShowError;
+    };
+
+    const scheduleAnnounce = (customMessage) => {
+      if (!announcer) return;
+      if (announceTimer) clearTimeout(announceTimer);
+      announceTimer = window.setTimeout(() => {
+        if (customMessage) {
+          announcer.textContent = customMessage;
+          return;
+        }
+        const activeErrors = fields
+          .filter((field) => field.getAttribute('aria-invalid') === 'true')
+          .map((field) => {
+            const errEl = field.dataset.error ? document.getElementById(field.dataset.error) : null;
+            return errEl ? errEl.textContent?.trim() : '';
+          })
+          .filter(Boolean);
+
+        announcer.textContent = activeErrors.length
+          ? `${errorSummaryPrefix} ${activeErrors.join(' ')}`
+          : '';
+      }, 500);
+    };
+
+    fields.forEach((field) => {
+      field.setAttribute('aria-invalid', 'false');
+
+      field.addEventListener('blur', () => {
+        interacted.add(field);
+        syncField(field);
+        scheduleAnnounce();
+      });
+
+      field.addEventListener('input', () => {
+        if (interacted.has(field)) {
+          syncField(field);
+          scheduleAnnounce();
+        }
+      });
+
+      field.addEventListener('change', () => {
+        interacted.add(field);
+        syncField(field);
+        scheduleAnnounce();
+      });
+
+      field.addEventListener('invalid', () => {
+        interacted.add(field);
+        syncField(field, true);
+      });
+    });
+
+    form.addEventListener('reset', () => {
+      interacted = new WeakSet();
+      if (announceTimer) clearTimeout(announceTimer);
+      window.requestAnimationFrame(() => {
+        fields.forEach((field) => {
+          field.setAttribute('aria-invalid', 'false');
+          const baseIds = getHintId(field);
+          if (baseIds.length) {
+            field.setAttribute('aria-describedby', baseIds.join(' '));
+          }
+          if (!supportsUserInvalid) {
+            field.classList.remove(UserInvalidFallback);
+          }
+        });
+        if (announcer) announcer.textContent = '';
+        if (confirmation) confirmation.setAttribute('hidden', '');
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      fields.forEach((field) => {
+        interacted.add(field);
+        syncField(field, true);
+      });
+
+      if (!form.checkValidity()) {
+        if (confirmation) confirmation.setAttribute('hidden', '');
+        form.reportValidity();
+        scheduleAnnounce();
+        return;
+      }
+
+      const data = new FormData(form);
+      const fullName = String(data.get('fullName') || '').trim();
+      const company = String(data.get('company') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const practiceArea = String(data.get('practiceArea') || '').trim();
+      const summary = String(data.get('summary') || '').trim();
+
+      const subjectPrefix = lang === 'id' ? 'Permohonan Konsultasi Hukum' : 'Legal Consultation Inquiry';
+      const subject = `${subjectPrefix}: ${practiceArea} - ${fullName}`;
+      const bodyLines = [
+        `${lang === 'id' ? 'Nama' : 'Name'}: ${fullName}`,
+        company ? `${lang === 'id' ? 'Perusahaan' : 'Company'}: ${company}` : null,
+        `${lang === 'id' ? 'Surel' : 'Email'}: ${email}`,
+        `${lang === 'id' ? 'Telepon/WhatsApp' : 'Phone/WhatsApp'}: ${phone}`,
+        `${lang === 'id' ? 'Bidang Praktik' : 'Practice Area'}: ${practiceArea}`,
+        '',
+        `${lang === 'id' ? 'Ringkasan' : 'Summary'}:`,
+        summary,
+      ]
+        .filter((line) => line !== null)
+        .join('\n');
+
+      if (confirmEmailLink) {
+        confirmEmailLink.href = `mailto:info@balukeawijaya.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+      }
+      if (confirmWaLink) {
+        confirmWaLink.href = `https://wa.me/6282113728594?text=${encodeURIComponent(`${subject}\n\n${bodyLines}`)}`;
+      }
+
+      if (confirmation) {
+        confirmation.removeAttribute('hidden');
+        confirmation.focus();
+      }
+      scheduleAnnounce(
+        lang === 'id'
+          ? 'Formulir valid dan ringkasan konsultasi siap dikirim.'
+          : 'Form validated and consultation summary ready to send.',
+      );
+    });
+  };
+
+  setupContactForm();
+  document.addEventListener('astro:page-load', setupContactForm);
+</script>

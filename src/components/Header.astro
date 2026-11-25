@@ -1,0 +1,329 @@
+---
+export interface Props {
+  lang?: 'id' | 'en';
+  transparentHeader?: boolean;
+  headerTone?: 'dark' | 'light';
+  alternateUrl?: string;
+}
+
+const {
+  lang = 'id',
+  transparentHeader = false,
+  headerTone = 'dark',
+  alternateUrl,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const normalizedPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+const prefix = lang === 'en' ? '/en' : '';
+
+const navItems =
+  lang === 'id'
+    ? [
+        { label: 'Tentang Kami', href: '/tentang' },
+        { label: 'Layanan', href: '/layanan' },
+        { label: 'Partner', href: '/partner' },
+        { label: 'Berita', href: '/berita' },
+        { label: 'Kontak', href: '/kontak' },
+      ]
+    : [
+        { label: 'About Us', href: '/en/about-us' },
+        { label: 'Services', href: '/en/services' },
+        { label: 'Partners', href: '/en/partners' },
+        { label: 'News', href: '/en/news' },
+        { label: 'Contact', href: '/en/contact' },
+      ];
+
+const isActive = (href: string) => {
+  return normalizedPath === href || normalizedPath.startsWith(`${href}/`);
+};
+
+const idToEnMap: Record<string, string> = {
+  '/': '/en',
+  '/tentang': '/en/about-us',
+  '/layanan': '/en/services',
+  '/partner': '/en/partners',
+  '/berita': '/en/news',
+  '/kontak': '/en/contact',
+};
+
+const enToIdMap: Record<string, string> = {
+  '/en': '/',
+  '/en/about-us': '/tentang',
+  '/en/services': '/layanan',
+  '/en/partners': '/partner',
+  '/en/news': '/berita',
+  '/en/contact': '/kontak',
+};
+
+const mapToId = (path: string) => {
+  if (enToIdMap[path]) return enToIdMap[path];
+  if (path.startsWith('/en/news/')) return path.replace(/^\/en\/news\//, '/berita/');
+  return path.replace(/^\/en/, '') || '/';
+};
+
+const mapToEn = (path: string) => {
+  if (idToEnMap[path]) return idToEnMap[path];
+  if (path.startsWith('/berita/')) return path.replace(/^\/berita\//, '/en/news/');
+  return path === '/' ? '/en' : `/en${path}`;
+};
+
+const idHref = lang === 'id' ? normalizedPath : alternateUrl ?? mapToId(normalizedPath);
+const enHref = lang === 'en' ? normalizedPath : alternateUrl ?? mapToEn(normalizedPath);
+
+const menuLabel = lang === 'id' ? 'Buka menu navigasi' : 'Open navigation menu';
+const homeHref = prefix || '/';
+---
+
+<header
+  id="site-header"
+  data-transparent={transparentHeader ? 'true' : 'false'}
+  data-tone={headerTone}
+  data-scrolled="false"
+  data-hidden="false"
+  class:list={[
+    'site-header w-full z-40',
+    transparentHeader ? 'fixed top-0 left-0 right-0 border-b border-transparent editorial-rule' : 'sticky top-0 bg-stone border-b border-transparent editorial-rule',
+  ]}
+>
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+    <a
+      href={homeHref}
+      aria-label="Balukea Wijaya & Partners"
+      class="flex items-center shrink-0 group focus-visible:outline-crimson"
+    >
+      <img
+        src="/images/logo.png"
+        alt="Balukea Wijaya & Partners"
+        width="803"
+        height="276"
+        class="header-logo h-7 sm:h-8 w-auto object-contain shrink-0"
+      />
+    </a>
+
+    <div class="flex items-center gap-6">
+      <nav aria-label={lang === 'id' ? 'Navigasi utama' : 'Primary navigation'} class="hidden md:flex items-center gap-7">
+        {
+          navItems.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'nav-link relative py-1 text-[0.875rem] font-medium whitespace-nowrap',
+                  active ? 'is-active' : '',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <div
+        class="hidden md:flex items-center gap-2 pl-5 border-l border-hairline text-[0.875rem] header-lang-divider"
+        aria-label={lang === 'id' ? 'Pilihan bahasa' : 'Language switcher'}
+      >
+        <a
+          href={idHref}
+          hreflang="id"
+          aria-current={lang === 'id' ? 'true' : undefined}
+          class:list={[
+            'px-1 py-0.5 font-medium',
+            lang === 'id' ? 'header-active-lang text-crimson underline decoration-2 underline-offset-4' : 'header-muted-link',
+          ]}
+        >
+          ID
+        </a>
+        <span aria-hidden="true" class="header-sep text-ink-muted">/</span>
+        <a
+          href={enHref}
+          hreflang="en"
+          aria-current={lang === 'en' ? 'true' : undefined}
+          class:list={[
+            'px-1 py-0.5 font-medium',
+            lang === 'en' ? 'header-active-lang text-crimson underline decoration-2 underline-offset-4' : 'header-muted-link',
+          ]}
+        >
+          EN
+        </a>
+      </div>
+
+      <button
+        id="drawer-open"
+        type="button"
+        aria-controls="mobile-drawer"
+        aria-expanded="false"
+        aria-label={menuLabel}
+        class="md:hidden inline-flex items-center justify-center w-10 h-10 -mr-2 rounded-none header-menu-btn"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    view-transition-name: site-header;
+    transition-property: background-color, border-color, color, transform;
+    transition-duration: 260ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-header[data-hidden='true']:not(:focus-within) {
+    transform: translateY(-100%);
+  }
+
+  /* Transparent over hero before scroll */
+  .site-header[data-transparent='true'][data-scrolled='false'] {
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+  }
+
+  .site-header[data-transparent='true'][data-scrolled='false'][data-tone='dark'] {
+    color: var(--color-text);
+  }
+
+  .site-header[data-transparent='true'][data-scrolled='false'][data-tone='light'] {
+    color: #ffffff;
+  }
+
+  .header-logo {
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 2px;
+    transition-property: background-color, box-shadow;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-header[data-transparent='true'][data-scrolled='false'][data-tone='light'] .header-logo {
+    background-color: rgb(255 255 255 / 0.88);
+    box-shadow: 0 0 0 6px rgb(255 255 255 / 0.88);
+    border-radius: 2px;
+  }
+
+  .site-header[data-transparent='true'][data-scrolled='false'][data-tone='light'] .header-active-lang {
+    color: #ffffff;
+  }
+
+  .site-header[data-transparent='true'][data-scrolled='false'][data-tone='light'] .header-lang-divider {
+    border-left-color: rgb(255 255 255 / 0.25);
+  }
+
+  .site-header[data-transparent='true'][data-scrolled='false'][data-tone='light'] .header-sep,
+  .site-header[data-transparent='true'][data-scrolled='false'][data-tone='light'] .header-muted-link {
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  /* Solid scrolled state */
+  .site-header[data-transparent='true'][data-scrolled='true'] {
+    background-color: var(--color-stone);
+    color: var(--color-text);
+    border-top: 2px solid var(--color-accent);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header[data-transparent='false'][data-scrolled='true'] {
+    border-bottom-color: var(--color-border);
+  }
+
+  .nav-link {
+    color: inherit;
+    opacity: 0.84;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition-property: transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    opacity: 1;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .header-muted-link {
+    color: var(--color-text-muted);
+  }
+
+  .header-muted-link:hover {
+    color: var(--color-text);
+  }
+
+  .header-menu-btn {
+    color: inherit;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+  }
+</style>
+
+<script>
+  let headerScrollAbort: AbortController | null = null;
+
+  const setupHeaderScroll = () => {
+    const header = document.getElementById('site-header');
+    if (!header) return;
+
+    headerScrollAbort?.abort();
+    headerScrollAbort = new AbortController();
+    const { signal } = headerScrollAbort;
+
+    let lastY = Math.max(0, window.scrollY);
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const currentY = Math.max(0, window.scrollY);
+      header.dataset.scrolled = currentY > 16 ? 'true' : 'false';
+
+      const drawer = document.getElementById('mobile-drawer') as HTMLDialogElement | null;
+      if (currentY <= 80 || drawer?.open) {
+        header.dataset.hidden = 'false';
+        lastY = currentY;
+        return;
+      }
+
+      const delta = currentY - lastY;
+      if (Math.abs(delta) >= 8) {
+        header.dataset.hidden = delta > 0 ? 'true' : 'false';
+        lastY = currentY;
+      }
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true, signal });
+  };
+
+  setupHeaderScroll();
+  document.addEventListener('astro:page-load', setupHeaderScroll);
+</script>

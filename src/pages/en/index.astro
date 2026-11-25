@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeHero from '../../components/sections/HomeHero.astro';
+import HomeAboutSection from '../../components/sections/HomeAboutSection.astro';
+import FeaturedNews from '../../components/sections/FeaturedNews.astro';
+import { firmCopy } from '../../data/site';
+
+const news = (await getCollection('news', ({ data }) => data.lang === 'en'))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout
+  lang="en"
+  title={firmCopy.en.siteTitle}
+  description={firmCopy.en.siteDescription}
+  transparentHeader={true}
+  headerTone="light"
+  alternateUrl="/"
+>
+  <HomeHero lang="en" />
+  <HomeAboutSection lang="en" />
+  <FeaturedNews lang="en" entries={news} />
+</BaseLayout>

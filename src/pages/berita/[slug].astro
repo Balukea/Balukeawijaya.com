@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsDetailContent from '../../components/sections/NewsDetailContent.astro';
+
+export async function getStaticPaths() {
+  const allEntries = await getCollection('news');
+  const idEntries = allEntries.filter((entry) => entry.data.lang === 'id');
+  const enByPair = new Map(
+    allEntries
+      .filter((entry) => entry.data.lang === 'en')
+      .map((entry) => [entry.data.pairId, entry.data.urlSlug]),
+  );
+
+  return idEntries.map((entry) => {
+    const pairedSlug = enByPair.get(entry.data.pairId);
+    const pairedUrl = pairedSlug ? `/en/news/${pairedSlug}` : '/en/news';
+    return {
+      params: { slug: entry.data.urlSlug },
+      props: { entry, pairedUrl },
+    };
+  });
+}
+
+const { entry, pairedUrl } = Astro.props;
+---
+
+<BaseLayout
+  lang="id"
+  title={`${entry.data.title} | Balukea Wijaya & Partners`}
+  description={entry.data.description}
+  transparentHeader={false}
+  alternateUrl={pairedUrl}
+>
+  <NewsDetailContent lang="id" entry={entry} pairedUrl={pairedUrl} />
+</BaseLayout>
