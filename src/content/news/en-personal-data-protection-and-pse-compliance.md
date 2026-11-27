@@ -9,7 +9,7 @@ practiceArea: "Technology, Data Privacy & Regulatory Compliance"
 practiceId: technology-data-privacy
 publishedAt: 2026-11-05
 author: "Rizcki D.S.P. Balukea, S.H."
-authorRole: "Managing Partner & Co-Founder"
+authorRole: "Managing Partner & Founder"
 readingTime: "4 min read"
 tags:
   - Personal Data Protection

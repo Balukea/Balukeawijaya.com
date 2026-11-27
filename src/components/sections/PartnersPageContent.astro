@@ -16,8 +16,8 @@ const portraitSrc = managingPartner.portrait ?? '/images/partners/rizcki-balukea
 <PageBanner title={pageTitle} lang={lang} />
 
 <section class="bg-bg">
-  <div class="mx-auto max-w-[1200px] px-5 sm:px-8 py-14 md:py-20">
-    <article data-reveal class="bg-card border border-hairline p-7 sm:p-10 lg:p-12">
+  <div class="section-shell">
+    <article data-reveal class="bg-card border border-hairline p-[var(--space-card)]">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start pb-8 border-b border-hairline">
         <div class="md:col-span-5 lg:col-span-4 space-y-4">
           <div class="w-full max-w-[260px] overflow-hidden border border-hairline bg-surface">
@@ -32,7 +32,7 @@ const portraitSrc = managingPartner.portrait ?? '/images/partners/rizcki-balukea
           </div>
 
           <div class="space-y-1.5">
-            <h2 class="font-serif text-[length:var(--text-heading)] font-normal tracking-[-0.02em] text-ink">
+            <h2 class="font-serif text-[length:var(--text-section)] leading-[1.18] font-normal tracking-[-0.02em] text-ink">
               {managingPartner.name}
             </h2>
             <p class="text-[length:var(--text-sm)] font-medium text-crimson">

@@ -1,6 +1,8 @@
 ---
+import { mapToEn, mapToId, navigation, type Locale } from '../data/site';
+
 export interface Props {
-  lang?: 'id' | 'en';
+  lang?: Locale;
   transparentHeader?: boolean;
   headerTone?: 'dark' | 'light';
   alternateUrl?: string;
@@ -17,55 +19,10 @@ const pathname = Astro.url.pathname;
 const normalizedPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 const prefix = lang === 'en' ? '/en' : '';
 
-const navItems =
-  lang === 'id'
-    ? [
-        { label: 'Tentang Kami', href: '/tentang' },
-        { label: 'Layanan', href: '/layanan' },
-        { label: 'Partner', href: '/partner' },
-        { label: 'Berita', href: '/berita' },
-        { label: 'Kontak', href: '/kontak' },
-      ]
-    : [
-        { label: 'About Us', href: '/en/about-us' },
-        { label: 'Services', href: '/en/services' },
-        { label: 'Partners', href: '/en/partners' },
-        { label: 'News', href: '/en/news' },
-        { label: 'Contact', href: '/en/contact' },
-      ];
+const navItems = navigation[lang];
 
 const isActive = (href: string) => {
   return normalizedPath === href || normalizedPath.startsWith(`${href}/`);
-};
-
-const idToEnMap: Record<string, string> = {
-  '/': '/en',
-  '/tentang': '/en/about-us',
-  '/layanan': '/en/services',
-  '/partner': '/en/partners',
-  '/berita': '/en/news',
-  '/kontak': '/en/contact',
-};
-
-const enToIdMap: Record<string, string> = {
-  '/en': '/',
-  '/en/about-us': '/tentang',
-  '/en/services': '/layanan',
-  '/en/partners': '/partner',
-  '/en/news': '/berita',
-  '/en/contact': '/kontak',
-};
-
-const mapToId = (path: string) => {
-  if (enToIdMap[path]) return enToIdMap[path];
-  if (path.startsWith('/en/news/')) return path.replace(/^\/en\/news\//, '/berita/');
-  return path.replace(/^\/en/, '') || '/';
-};
-
-const mapToEn = (path: string) => {
-  if (idToEnMap[path]) return idToEnMap[path];
-  if (path.startsWith('/berita/')) return path.replace(/^\/berita\//, '/en/news/');
-  return path === '/' ? '/en' : `/en${path}`;
 };
 
 const idHref = lang === 'id' ? normalizedPath : alternateUrl ?? mapToId(normalizedPath);
@@ -83,7 +40,7 @@ const homeHref = prefix || '/';
   data-hidden="false"
   class:list={[
     'site-header w-full z-40',
-    transparentHeader ? 'fixed top-0 left-0 right-0 border-b border-transparent editorial-rule' : 'sticky top-0 bg-stone border-b border-transparent editorial-rule',
+    transparentHeader ? 'fixed top-0 left-0 right-0 border-b border-transparent' : 'sticky top-0 bg-stone border-b border-transparent',
   ]}
 >
   <div class="mx-auto max-w-[1200px] px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
@@ -92,20 +49,97 @@ const homeHref = prefix || '/';
       aria-label="Balukea Wijaya & Partners"
       class="flex items-center shrink-0 group focus-visible:outline-crimson"
     >
-      <img
-        src="/images/logo.png"
-        alt="Balukea Wijaya & Partners"
-        width="803"
-        height="276"
-        class="header-logo h-7 sm:h-8 w-auto object-contain shrink-0"
-      />
+      {
+        transparentHeader && headerTone === 'light' ? (
+          <>
+            <img
+              src="/images/logo-white.svg"
+              alt="Balukea Wijaya & Partners"
+              width="803"
+              height="276"
+              class="header-logo header-logo-light h-7 sm:h-8 w-auto object-contain shrink-0"
+            />
+            <img
+              src="/images/logo.svg"
+              alt="Balukea Wijaya & Partners"
+              width="803"
+              height="276"
+              class="header-logo header-logo-dark h-7 sm:h-8 w-auto object-contain shrink-0"
+            />
+          </>
+        ) : (
+          <img
+            src="/images/logo.svg"
+            alt="Balukea Wijaya & Partners"
+            width="803"
+            height="276"
+            class="header-logo h-7 sm:h-8 w-auto object-contain shrink-0"
+          />
+        )
+      }
     </a>
 
     <div class="flex items-center gap-6">
       <nav aria-label={lang === 'id' ? 'Navigasi utama' : 'Primary navigation'} class="hidden md:flex items-center gap-7">
         {
           navItems.map((item) => {
-            const active = isActive(item.href);
+            if (item.children?.length) {
+              const groupActive = item.children.some((child) => isActive(child.href));
+              const submenuId = `nav-submenu-${item.key}`;
+              return (
+                <div class="nav-dropdown relative">
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls={submenuId}
+                    class:list={[
+                      'nav-link nav-dropdown-trigger relative inline-flex items-center gap-1.5 py-1 text-[0.875rem] font-medium whitespace-nowrap cursor-pointer bg-transparent border-0',
+                      groupActive ? 'is-active' : '',
+                    ]}
+                  >
+                    <span>{item.label}</span>
+                    <svg
+                      class="nav-dropdown-chevron w-4 h-4 transition-transform duration-200"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 6l4 4 4-4" />
+                    </svg>
+                  </button>
+
+                  <ul
+                    id={submenuId}
+                    class="nav-dropdown-menu absolute left-0 top-full mt-2 w-52 bg-surface text-ink border border-hairline shadow-sm py-1.5 z-50 list-none m-0"
+                    hidden
+                  >
+                    {item.children.map((child) => {
+                      const childActive = isActive(child.href);
+                      return (
+                        <li>
+                          <a
+                            href={child.href}
+                            aria-current={childActive ? 'page' : undefined}
+                            class:list={[
+                              'nav-dropdown-item block px-4 py-2 text-[0.875rem] font-medium border-l-2 transition-colors hover:bg-card focus-visible:bg-card',
+                              childActive
+                                ? 'bg-card text-crimson border-crimson'
+                                : 'text-ink border-transparent hover:text-crimson',
+                            ]}
+                          >
+                            {child.label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            }
+
+            const active = item.href ? isActive(item.href) : false;
             return (
               <a
                 href={item.href}
@@ -199,15 +233,18 @@ const homeHref = prefix || '/';
     background-color: transparent;
     box-shadow: none;
     border-radius: 2px;
-    transition-property: background-color, box-shadow;
-    transition-duration: 220ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .site-header[data-transparent='true'][data-scrolled='false'][data-tone='light'] .header-logo {
-    background-color: rgb(255 255 255 / 0.88);
-    box-shadow: 0 0 0 6px rgb(255 255 255 / 0.88);
-    border-radius: 2px;
+  .header-logo-dark {
+    display: none;
+  }
+
+  .site-header[data-transparent='true'][data-scrolled='true'] .header-logo-light {
+    display: none;
+  }
+
+  .site-header[data-transparent='true'][data-scrolled='true'] .header-logo-dark {
+    display: block;
   }
 
   .site-header[data-transparent='true'][data-scrolled='false'][data-tone='light'] .header-active-lang {
@@ -227,7 +264,6 @@ const homeHref = prefix || '/';
   .site-header[data-transparent='true'][data-scrolled='true'] {
     background-color: var(--color-stone);
     color: var(--color-text);
-    border-top: 2px solid var(--color-accent);
     border-bottom: 1px solid var(--color-border);
   }
 
@@ -256,13 +292,44 @@ const homeHref = prefix || '/';
   }
 
   .nav-link:hover,
-  .nav-link.is-active {
+  .nav-link.is-active,
+  .nav-dropdown-trigger[aria-expanded='true'] {
     opacity: 1;
   }
 
   .nav-link:hover::after,
-  .nav-link.is-active::after {
+  .nav-link.is-active::after,
+  .nav-dropdown-trigger[aria-expanded='true']::after {
     transform: scaleX(1);
+  }
+
+  .nav-dropdown-trigger[aria-expanded='true'] .nav-dropdown-chevron {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-dropdown-menu {
+      transition:
+        opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+        display 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-behavior: allow-discrete;
+    }
+
+    .nav-dropdown-menu[hidden] {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    .nav-dropdown-menu:not([hidden]) {
+      opacity: 1;
+      transform: translateY(0);
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
   }
 
   .header-muted-link {
@@ -282,15 +349,105 @@ const homeHref = prefix || '/';
 </style>
 
 <script>
-  let headerScrollAbort: AbortController | null = null;
+  let headerAbort: AbortController | null = null;
 
-  const setupHeaderScroll = () => {
+  const setupHeader = () => {
     const header = document.getElementById('site-header');
     if (!header) return;
 
-    headerScrollAbort?.abort();
-    headerScrollAbort = new AbortController();
-    const { signal } = headerScrollAbort;
+    headerAbort?.abort();
+    headerAbort = new AbortController();
+    const { signal } = headerAbort;
+
+    const dropdowns = Array.from(header.querySelectorAll('.nav-dropdown')) as HTMLElement[];
+
+    const closeDropdown = (dropdown: HTMLElement, returnFocus = false) => {
+      const trigger = dropdown.querySelector('.nav-dropdown-trigger') as HTMLButtonElement | null;
+      const menu = dropdown.querySelector('.nav-dropdown-menu') as HTMLElement | null;
+      if (!trigger || !menu) return;
+      trigger.setAttribute('aria-expanded', 'false');
+      menu.hidden = true;
+      if (returnFocus) trigger.focus();
+    };
+
+    const closeAllDropdowns = (except?: HTMLElement, returnFocus = false) => {
+      for (const dropdown of dropdowns) {
+        if (dropdown !== except) {
+          closeDropdown(dropdown, returnFocus);
+        }
+      }
+    };
+
+    for (const dropdown of dropdowns) {
+      const trigger = dropdown.querySelector('.nav-dropdown-trigger') as HTMLButtonElement | null;
+      const menu = dropdown.querySelector('.nav-dropdown-menu') as HTMLElement | null;
+      if (!trigger || !menu) continue;
+
+      trigger.addEventListener(
+        'click',
+        (event) => {
+          event.stopPropagation();
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+          closeAllDropdowns(dropdown);
+          trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          menu.hidden = isOpen;
+          if (!isOpen) {
+            header.dataset.hidden = 'false';
+          }
+        },
+        { signal },
+      );
+
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener(
+          'click',
+          () => {
+            closeDropdown(dropdown);
+          },
+          { signal },
+        );
+      });
+
+      dropdown.addEventListener(
+        'focusout',
+        (event) => {
+          const nextTarget = event.relatedTarget;
+          if (nextTarget instanceof Node && !dropdown.contains(nextTarget)) {
+            closeDropdown(dropdown);
+          }
+        },
+        { signal },
+      );
+    }
+
+    document.addEventListener(
+      'click',
+      (event) => {
+        const target = event.target as Node | null;
+        if (!target) return;
+        for (const dropdown of dropdowns) {
+          if (!dropdown.contains(target)) {
+            closeDropdown(dropdown);
+          }
+        }
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key !== 'Escape') return;
+        for (const dropdown of dropdowns) {
+          const trigger = dropdown.querySelector('.nav-dropdown-trigger') as HTMLButtonElement | null;
+          if (trigger?.getAttribute('aria-expanded') === 'true') {
+            const focusInside = dropdown.contains(document.activeElement);
+            closeDropdown(dropdown, focusInside);
+          }
+        }
+      },
+      { signal },
+    );
 
     let lastY = Math.max(0, window.scrollY);
     let ticking = false;
@@ -301,7 +458,8 @@ const homeHref = prefix || '/';
       header.dataset.scrolled = currentY > 16 ? 'true' : 'false';
 
       const drawer = document.getElementById('mobile-drawer') as HTMLDialogElement | null;
-      if (currentY <= 80 || drawer?.open) {
+      const hasOpenDropdown = Boolean(header.querySelector('.nav-dropdown-trigger[aria-expanded="true"]'));
+      if (currentY <= 80 || drawer?.open || hasOpenDropdown) {
         header.dataset.hidden = 'false';
         lastY = currentY;
         return;
@@ -324,6 +482,6 @@ const homeHref = prefix || '/';
     window.addEventListener('scroll', onScroll, { passive: true, signal });
   };
 
-  setupHeaderScroll();
-  document.addEventListener('astro:page-load', setupHeaderScroll);
+  setupHeader();
+  document.addEventListener('astro:page-load', setupHeader);
 </script>

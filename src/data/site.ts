@@ -1,9 +1,16 @@
 export type Locale = 'id' | 'en';
 
-export interface NavItem {
-  key: 'about' | 'services' | 'partners' | 'news' | 'contact';
+export interface NavChildItem {
+  key: 'founderStory' | 'team';
   label: string;
   href: string;
+}
+
+export interface NavItem {
+  key: 'about' | 'services' | 'news' | 'contact';
+  label: string;
+  href?: string;
+  children?: NavChildItem[];
 }
 
 export interface PracticePillar {
@@ -39,6 +46,14 @@ export interface PartnerProfile {
   languages: Record<Locale, string>;
 }
 
+export interface TeamMember {
+  id: string;
+  name: string;
+  initials: string;
+  role: Record<Locale, string>;
+  portrait: string | null;
+}
+
 export const firmMeta = {
   name: 'Balukea Wijaya & Partners',
   shortName: 'BWP',
@@ -71,39 +86,103 @@ export const firmMeta = {
 
 export const navigation: Record<Locale, NavItem[]> = {
   id: [
-    { key: 'about', label: 'Tentang Kami', href: '/tentang' },
+    {
+      key: 'about',
+      label: 'Tentang Kami',
+      children: [
+        {
+          key: 'founderStory',
+          label: 'Kisah Pendiri',
+          href: '/kisah-pendiri',
+        },
+        {
+          key: 'team',
+          label: 'Tim Kami',
+          href: '/tim',
+        },
+      ],
+    },
     { key: 'services', label: 'Layanan', href: '/layanan' },
-    { key: 'partners', label: 'Partner', href: '/partner' },
     { key: 'news', label: 'Berita', href: '/berita' },
     { key: 'contact', label: 'Kontak', href: '/kontak' },
   ],
   en: [
-    { key: 'about', label: 'About Us', href: '/en/about-us' },
+    {
+      key: 'about',
+      label: 'About Us',
+      children: [
+        {
+          key: 'founderStory',
+          label: 'Founder Story',
+          href: '/en/founder-story',
+        },
+        {
+          key: 'team',
+          label: 'Our Team',
+          href: '/en/our-team',
+        },
+      ],
+    },
     { key: 'services', label: 'Services', href: '/en/services' },
-    { key: 'partners', label: 'Partners', href: '/en/partners' },
     { key: 'news', label: 'News', href: '/en/news' },
     { key: 'contact', label: 'Contact', href: '/en/contact' },
   ],
 };
 
-export const routeMap: Record<Locale, Record<'home' | NavItem['key'], string>> = {
+export type RouteKey = 'home' | 'about' | 'founderStory' | 'team' | 'services' | 'partners' | 'news' | 'contact';
+
+export const routeMap: Record<Locale, Record<RouteKey, string>> = {
   id: {
     home: '/',
-    about: '/tentang',
+    about: '/kisah-pendiri',
+    founderStory: '/kisah-pendiri',
+    team: '/tim',
     services: '/layanan',
-    partners: '/partner',
+    partners: '/kisah-pendiri',
     news: '/berita',
     contact: '/kontak',
   },
   en: {
     home: '/en',
-    about: '/en/about-us',
+    about: '/en/founder-story',
+    founderStory: '/en/founder-story',
+    team: '/en/our-team',
     services: '/en/services',
-    partners: '/en/partners',
+    partners: '/en/founder-story',
     news: '/en/news',
     contact: '/en/contact',
   },
 };
+
+export const idToEnMap: Record<string, string> = {
+  '/': '/en',
+  '/kisah-pendiri': '/en/founder-story',
+  '/tim': '/en/our-team',
+  '/layanan': '/en/services',
+  '/berita': '/en/news',
+  '/kontak': '/en/contact',
+};
+
+export const enToIdMap: Record<string, string> = {
+  '/en': '/',
+  '/en/founder-story': '/kisah-pendiri',
+  '/en/our-team': '/tim',
+  '/en/services': '/layanan',
+  '/en/news': '/berita',
+  '/en/contact': '/kontak',
+};
+
+export function mapToId(path: string): string {
+  if (enToIdMap[path]) return enToIdMap[path];
+  if (path.startsWith('/en/news/')) return path.replace(/^\/en\/news\//, '/berita/');
+  return path.replace(/^\/en/, '') || '/';
+}
+
+export function mapToEn(path: string): string {
+  if (idToEnMap[path]) return idToEnMap[path];
+  if (path.startsWith('/berita/')) return path.replace(/^\/berita\//, '/en/news/');
+  return path === '/' ? '/en' : `/en${path}`;
+}
 
 export const practicePillars: PracticePillar[] = [
   {
@@ -260,7 +339,7 @@ export const practicePillars: PracticePillar[] = [
     id: 'technology-data-privacy',
     number: '06',
     title: {
-      id: 'Hukum Teknologi, Start-up, Data Pribadi/PSE, Anti-Korupsi & Hukum Konstitusi',
+      id: 'Hukum Teknologi, Data Pribadi & Kepatuhan Regulasi',
       en: 'Technology, Data Privacy & Regulatory Compliance',
     },
     summary: {
@@ -445,18 +524,18 @@ export const representativeExperience: ExperienceItem[] = [
 export const managingPartner: PartnerProfile = {
   name: 'Rizcki D.S.P. Balukea, S.H.',
   role: {
-    id: 'Managing Partner & Co-Founder',
-    en: 'Managing Partner & Co-Founder',
+    id: 'Managing Partner & Founder',
+    en: 'Managing Partner & Founder',
   },
   portrait: '/images/partners/rizcki-balukea.jpg',
   bio: {
     id: [
-      'Rizcki D.S.P. Balukea, S.H. adalah Managing Partner dan Co-Founder Balukea Wijaya & Partners dengan pengalaman praktik mendekati satu dekade di bidang hukum bisnis, keperdataan, niaga, dan pertanahan.',
+      'Rizcki D.S.P. Balukea, S.H. adalah Managing Partner dan Founder Balukea Wijaya & Partners dengan pengalaman praktik mendekati satu dekade di bidang hukum bisnis, keperdataan, niaga, dan pertanahan.',
       'Dalam praktiknya, beliau memimpin penanganan perkara litigasi komersial dan properti, memfasilitasi mediasi serta negosiasi penyelesaian sengketa, dan mendampingi transaksi investasi berskala besar bagi perusahaan domestik maupun asing di Indonesia.',
       'Selain litigasi, beliau secara aktif menyusun serta meninjau kontrak bisnis strategis dan memimpin pelaksanaan uji tuntas hukum (legal due diligence) agar setiap keputusan usaha klien bertumpu pada landasan hukum yang terukur.',
     ],
     en: [
-      'Rizcki D.S.P. Balukea, S.H. is the Managing Partner and Co-Founder of Balukea Wijaya & Partners, bringing nearly a decade of experience across business, civil, commercial (niaga), and property law.',
+      'Rizcki D.S.P. Balukea, S.H. is the Managing Partner and Founder of Balukea Wijaya & Partners, bringing nearly a decade of experience across business, civil, commercial (niaga), and property law.',
       'In his practice, he leads commercial and property litigation mandates, conducts dispute mediation and settlement negotiations, and advises on large-scale investment transactions for domestic and foreign companies operating in Indonesia.',
       'Alongside dispute resolution, he regularly drafts and reviews strategic commercial contracts and directs legal due diligence exercises so that client business decisions rest on clear, measurable legal footing.',
     ],
@@ -480,6 +559,69 @@ export const managingPartner: PartnerProfile = {
     en: 'Indonesian, English',
   },
 };
+
+/* Draft narrative slot — replace with the Managing Partner's final statement & brand story copy */
+export const founderPerspective: Record<
+  Locale,
+  {
+    heading: string;
+    quote: string;
+    paragraphs: string[];
+  }
+> = {
+  id: {
+    heading: 'Mengapa Firma Ini Dibangun dengan Pendekatan Personal',
+    quote:
+      '“Klien tidak sekadar membutuhkan opini hukum di atas kertas. Mereka membutuhkan pendamping yang memahami tekanan bisnis di balik setiap keputusan.”',
+    paragraphs: [
+      'Slot narasi ini disiapkan untuk cerita pribadi Managing Partner tentang latar belakang pendirian Senandika Samitra Law Office pada 2021, transformasi menjadi Balukea Wijaya & Partners pada 2022, serta nilai yang membentuk identitas firma hari ini.',
+      'Di bagian ini, beliau dapat memaparkan pandangannya mengenai standar pelayanan boutique, keterlibatan langsung Partner sejak hari pertama, dan komitmen firma terhadap solusi hukum yang strategis dan terukur.',
+    ],
+  },
+  en: {
+    heading: 'Why This Firm Was Built Around Personal Counsel',
+    quote:
+      '“Clients do not merely need a legal memorandum. They need counsel who understands the commercial weight behind every decision.”',
+    paragraphs: [
+      'This narrative slot is prepared for the Managing Partner’s first-hand perspective on founding Senandika Samitra Law Office in 2021, transforming it into Balukea Wijaya & Partners in 2022, and shaping the brand philosophy today.',
+      'Here, he can share his view on boutique legal practice standards, hands-on Partner oversight from day one, and the firm’s commitment to strategic, measurable outcomes.',
+    ],
+  },
+};
+
+/* Placeholder team roster — replace names and portraits with actual Lawyer profiles */
+export const teamMembers: TeamMember[] = [
+  {
+    id: 'lawyer-1',
+    name: 'Nama Lawyer 1 (Draf)',
+    initials: 'L1',
+    role: {
+      id: 'Lawyer',
+      en: 'Lawyer',
+    },
+    portrait: null,
+  },
+  {
+    id: 'lawyer-2',
+    name: 'Nama Lawyer 2 (Draf)',
+    initials: 'L2',
+    role: {
+      id: 'Lawyer',
+      en: 'Lawyer',
+    },
+    portrait: null,
+  },
+  {
+    id: 'lawyer-3',
+    name: 'Nama Lawyer 3 (Draf)',
+    initials: 'L3',
+    role: {
+      id: 'Lawyer',
+      en: 'Lawyer',
+    },
+    portrait: null,
+  },
+];
 
 export const firmCopy: Record<
   Locale,

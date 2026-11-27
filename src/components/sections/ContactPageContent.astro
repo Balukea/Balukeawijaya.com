@@ -34,7 +34,7 @@ const labels =
         emailHint: 'Gunakan format surel aktif, misalnya nama@perusahaan.co.id.',
         emailErr: 'Mohon masukkan alamat surel yang valid.',
         phoneLabelForm: 'Nomor Telepon atau WhatsApp',
-        phoneHint: 'Gunakan angka 8 hingga 20 digit, misalnya 0821-1372-8594 atau +6282113728594.',
+        phoneHint: 'Gunakan angka 8 hingga 20 digit, misalnya +6282113728594.',
         phoneErr: 'Mohon masukkan nomor telepon atau WhatsApp yang valid (8 sampai 20 digit).',
         practiceLabel: 'Bidang Praktik Terkait',
         practiceHint: 'Pilih pilar hukum yang paling mendekati kebutuhan Anda.',
@@ -43,8 +43,9 @@ const labels =
         summaryLabel: 'Ringkasan Kebutuhan Hukum',
         summaryHint: 'Uraikan konteks perkara atau transaksi secara singkat (minimal 20 karakter).',
         summaryErr: 'Mohon tuliskan ringkasan kebutuhan Anda minimal 20 karakter.',
-        submitBtn: 'Siapkan Permohonan Konsultasi',
-        resetBtn: 'Atur Ulang Formulir',
+        submitBtn: 'Lanjutkan via Surel / WhatsApp',
+        formDisclaimer:
+          'Data yang Anda isi tidak disimpan di peladen situs ini dan hanya digunakan untuk menyiapkan pesan ke surel atau WhatsApp. Pengiriman pesan tidak membentuk hubungan advokat-klien sebelum ada konfirmasi tertulis dari firma.',
         confirmHeading: 'Ringkasan Konsultasi Siap Dikirim',
         confirmBody:
           'Permohonan Anda telah tervalidasi. Karena situs ini bersifat statis tanpa penyimpanan peladen otomatis, lanjutkan pengiriman secara langsung melalui surel atau WhatsApp di bawah ini agar segera ditindaklanjuti.',
@@ -75,7 +76,7 @@ const labels =
         emailHint: 'Use a valid email format, for example name@company.com.',
         emailErr: 'Please enter a valid email address.',
         phoneLabelForm: 'Telephone or WhatsApp Number',
-        phoneHint: 'Enter 8 to 20 digits, for example +6282113728594 or 0821-1372-8594.',
+        phoneHint: 'Enter 8 to 20 digits, for example +6282113728594.',
         phoneErr: 'Please enter a valid telephone or WhatsApp number (8 to 20 digits).',
         practiceLabel: 'Relevant Practice Area',
         practiceHint: 'Select the practice pillar closest to your matter.',
@@ -84,8 +85,9 @@ const labels =
         summaryLabel: 'Brief Summary of Matter',
         summaryHint: 'Provide a concise overview of your dispute or transaction (minimum 20 characters).',
         summaryErr: 'Please provide a summary of at least 20 characters.',
-        submitBtn: 'Prepare Consultation Request',
-        resetBtn: 'Reset Form',
+        submitBtn: 'Continue via Email / WhatsApp',
+        formDisclaimer:
+          'Information entered here is not stored on this website’s server and is only used to prepare your email or WhatsApp message. Sending an inquiry does not create an attorney-client relationship until confirmed in writing by the firm.',
         confirmHeading: 'Consultation Summary Ready to Send',
         confirmBody:
           'Your request is validated. Because this website runs statically without server-side form storage, please send your prepared inquiry directly via email or WhatsApp below for prompt Partner review.',
@@ -98,16 +100,15 @@ const labels =
 <PageBanner title={labels.heading} lang={lang} />
 
 <section class="bg-bg">
-  <div class="mx-auto max-w-[1200px] px-5 sm:px-8 pt-12 md:pt-14">
+  <div class="section-shell space-y-8">
     <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed max-w-[65ch]">
       {labels.intro}
     </p>
-  </div>
-  <div data-reveal class="mx-auto max-w-[1200px] px-5 sm:px-8 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-12">
-    <div class="lg:col-span-5 space-y-8">
-      <div class="bg-card border border-hairline p-7 sm:p-8 space-y-6">
+    <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+      <div class="lg:col-span-5 space-y-8">
+        <div class="bg-card border border-hairline p-[var(--space-card)] flex flex-col gap-6">
         <div class="space-y-2">
-          <h2 class="font-serif text-[length:var(--text-heading)] font-normal tracking-[-0.02em] text-ink">
+          <h2 class="font-serif text-[length:var(--text-section)] leading-[1.18] font-normal tracking-[-0.02em] text-ink">
             {labels.officeHeading}
           </h2>
           <address class="not-italic text-[length:var(--text-body)] text-ink-secondary leading-relaxed">
@@ -185,9 +186,9 @@ const labels =
     </div>
 
     <div class="lg:col-span-7">
-      <div class="bg-card border border-hairline p-7 sm:p-10 space-y-6">
+      <div class="bg-card border border-hairline p-[var(--space-card)] flex flex-col gap-6">
         <div class="space-y-2 pb-5 border-b border-hairline">
-          <h2 class="font-serif text-[length:var(--text-heading)] font-normal tracking-[-0.02em] text-ink">
+          <h2 class="font-serif text-[length:var(--text-section)] leading-[1.18] font-normal tracking-[-0.02em] text-ink">
             {labels.formHeading}
           </h2>
           <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed">
@@ -349,19 +350,16 @@ const labels =
             </p>
           </div>
 
-          <div class="pt-2 flex flex-wrap items-center gap-4">
+          <div class="pt-2 space-y-3">
             <button
               type="submit"
               class="px-6 py-3 bg-crimson hover:bg-crimson-hover text-white text-[length:var(--text-body)] font-medium cursor-pointer border border-transparent"
             >
               {labels.submitBtn}
             </button>
-            <button
-              type="reset"
-              class="px-5 py-3 bg-surface hover:bg-stone text-ink-secondary text-[length:var(--text-sm)] font-medium cursor-pointer border border-hairline"
-            >
-              {labels.resetBtn}
-            </button>
+            <p class="text-[length:var(--text-sm)] text-ink-muted leading-relaxed">
+              {labels.formDisclaimer}
+            </p>
           </div>
         </form>
 
@@ -370,7 +368,7 @@ const labels =
           hidden
           role="status"
           tabindex="-1"
-          class="border border-hairline bg-card p-6 sm:p-7 space-y-4 focus:outline-none"
+          class="border border-hairline bg-card p-[var(--space-card)] space-y-4 focus:outline-none"
         >
           <h3 class="font-serif text-[length:var(--text-heading)] font-normal text-ink">
             {labels.confirmHeading}
@@ -401,6 +399,7 @@ const labels =
         </div>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
@@ -422,7 +421,7 @@ const labels =
       CSS.supports('selector(:user-invalid)');
     const UserInvalidFallback = 'user-invalid-fallback';
 
-    let interacted = new WeakSet();
+    const interacted = new WeakSet();
     let announceTimer = null;
 
     const getHintId = (field) => {
@@ -501,25 +500,6 @@ const labels =
       field.addEventListener('invalid', () => {
         interacted.add(field);
         syncField(field, true);
-      });
-    });
-
-    form.addEventListener('reset', () => {
-      interacted = new WeakSet();
-      if (announceTimer) clearTimeout(announceTimer);
-      window.requestAnimationFrame(() => {
-        fields.forEach((field) => {
-          field.setAttribute('aria-invalid', 'false');
-          const baseIds = getHintId(field);
-          if (baseIds.length) {
-            field.setAttribute('aria-describedby', baseIds.join(' '));
-          }
-          if (!supportsUserInvalid) {
-            field.classList.remove(UserInvalidFallback);
-          }
-        });
-        if (announcer) announcer.textContent = '';
-        if (confirmation) confirmation.setAttribute('hidden', '');
       });
     });
 

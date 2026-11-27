@@ -1,15 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PartnersPageContent from '../../components/sections/PartnersPageContent.astro';
+import TeamPageContent from '../../components/sections/TeamPageContent.astro';
 import { firmCopy } from '../../data/site';
 ---
 
 <BaseLayout
   lang="en"
-  title="Partners & Firm Leadership | Balukea Wijaya & Partners"
+  title="Our Team | Balukea Wijaya & Partners"
   description={firmCopy.en.about.lead}
   transparentHeader={false}
-  alternateUrl="/partner"
+  alternateUrl="/tim"
 >
-  <PartnersPageContent lang="en" />
+  <TeamPageContent lang="en" />
 </BaseLayout>

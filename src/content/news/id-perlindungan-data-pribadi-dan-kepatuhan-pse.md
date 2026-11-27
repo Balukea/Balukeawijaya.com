@@ -5,11 +5,11 @@ urlSlug: perlindungan-data-pribadi-dan-kepatuhan-pse
 title: "Kepatuhan UU Pelindungan Data Pribadi dan Pendaftaran PSE bagi Perusahaan di Indonesia"
 subtitle: "Kewajiban pengendali data, batas waktu pelaporan insiden 72 jam, dan keterkaitan pendaftaran PSE Lingkup Privat bagi korporasi."
 description: "Panduan praktis bagi perusahaan dalam memenuhi ketentuan UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi dan kewajiban pendaftaran PSE Lingkup Privat."
-practiceArea: "Hukum Teknologi, Start-up, Data Pribadi/PSE, Anti-Korupsi & Hukum Konstitusi"
+practiceArea: "Hukum Teknologi, Data Pribadi & Kepatuhan Regulasi"
 practiceId: technology-data-privacy
 publishedAt: 2026-11-05
 author: "Rizcki D.S.P. Balukea, S.H."
-authorRole: "Managing Partner & Co-Founder"
+authorRole: "Managing Partner & Founder"
 readingTime: "4 menit baca"
 tags:
   - Pelindungan Data Pribadi

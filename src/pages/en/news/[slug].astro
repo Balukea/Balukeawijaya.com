@@ -23,6 +23,28 @@ export async function getStaticPaths() {
 }
 
 const { entry, pairedUrl } = Astro.props;
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.publishedAt.toISOString(),
+  inLanguage: 'en-US',
+  author: {
+    '@type': 'Person',
+    name: entry.data.author,
+    jobTitle: entry.data.authorRole,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Balukea Wijaya & Partners',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://balukeawijaya.com/images/logo.png',
+    },
+  },
+};
 ---
 
 <BaseLayout
@@ -31,6 +53,8 @@ const { entry, pairedUrl } = Astro.props;
   description={entry.data.description}
   transparentHeader={false}
   alternateUrl={pairedUrl}
+  ogType="article"
+  jsonLd={articleJsonLd}
 >
   <NewsDetailContent lang="en" entry={entry} pairedUrl={pairedUrl} />
 </BaseLayout>

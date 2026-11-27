@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://balukeawijaya.com/sitemap-index.xml

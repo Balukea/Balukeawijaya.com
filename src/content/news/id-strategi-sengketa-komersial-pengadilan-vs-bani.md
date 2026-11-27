@@ -9,7 +9,7 @@ practiceArea: "Litigasi Bisnis, Komersial & Penyelesaian Sengketa Alternatif"
 practiceId: commercial-litigation
 publishedAt: 2026-09-18
 author: "Rizcki D.S.P. Balukea, S.H."
-authorRole: "Managing Partner & Co-Founder"
+authorRole: "Managing Partner & Founder"
 readingTime: "5 menit baca"
 tags:
   - Litigasi Komersial

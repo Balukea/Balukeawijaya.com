@@ -20,11 +20,11 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-US',
 ---
 
 <section class="bg-surface">
-  <div data-reveal class="mx-auto max-w-[1200px] px-5 sm:px-8 py-16 md:py-20">
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-10 border-b border-hairline">
+  <div data-reveal class="section-shell">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-6 md:pb-8 border-b border-hairline">
       <div class="max-w-[42rem] space-y-3">
         <span class="editorial-rule-short" aria-hidden="true"></span>
-        <h2 class="font-serif text-[length:var(--text-heading)] font-normal tracking-[-0.02em] text-ink">
+        <h2 class="font-serif text-[length:var(--text-section)] leading-[1.18] font-normal tracking-[-0.02em] text-ink">
           {copy.newsTitle}
         </h2>
         <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed">
@@ -40,7 +40,7 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-US',
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-hairline pt-2">
+    <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-hairline">
       {
         entries.map((entry, idx) => {
           const href = `${newsBase}/${entry.data.urlSlug}`;
@@ -48,7 +48,7 @@ const dateFormatter = new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-US',
           return (
             <article
               class:list={[
-                'py-8 flex flex-col justify-between gap-5',
+                'py-6 first:pt-6 last:pb-0 md:pt-6 md:pb-0 flex flex-col justify-between gap-5',
                 idx === 0 ? 'md:pr-8' : idx === 1 ? 'md:px-8' : 'md:pl-8',
               ]}
             >

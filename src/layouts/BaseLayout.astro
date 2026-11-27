@@ -3,15 +3,18 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileDrawer from '../components/MobileDrawer.astro';
+import { firmMeta, mapToEn, mapToId, type Locale } from '../data/site';
 
 export interface Props {
   title: string;
   description?: string;
-  lang?: 'id' | 'en';
+  lang?: Locale;
   transparentHeader?: boolean;
   headerTone?: 'dark' | 'light';
   alternateUrl?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -22,46 +25,45 @@ const {
   headerTone = 'dark',
   alternateUrl,
   ogImage = '/images/gedung2.jpg',
+  ogType = 'website',
+  jsonLd,
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const normalizedPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 
-const idToEnMap: Record<string, string> = {
-  '/': '/en',
-  '/tentang': '/en/about-us',
-  '/layanan': '/en/services',
-  '/partner': '/en/partners',
-  '/berita': '/en/news',
-  '/kontak': '/en/contact',
-};
-
-const enToIdMap: Record<string, string> = {
-  '/en': '/',
-  '/en/about-us': '/tentang',
-  '/en/services': '/layanan',
-  '/en/partners': '/partner',
-  '/en/news': '/berita',
-  '/en/contact': '/kontak',
-};
-
-function mapAlternatePath(path: string, currentLang: 'id' | 'en'): string {
-  if (currentLang === 'id') {
-    if (idToEnMap[path]) return idToEnMap[path];
-    if (path.startsWith('/berita/')) return path.replace(/^\/berita\//, '/en/news/');
-    return path === '/' ? '/en' : `/en${path}`;
-  }
-  if (enToIdMap[path]) return enToIdMap[path];
-  if (path.startsWith('/en/news/')) return path.replace(/^\/en\/news\//, '/berita/');
-  return path.replace(/^\/en/, '') || '/';
-}
-
-const resolvedAlternate = alternateUrl ?? mapAlternatePath(normalizedPath, lang);
+const resolvedAlternate = alternateUrl ?? (lang === 'id' ? mapToEn(normalizedPath) : mapToId(normalizedPath));
 
 const canonicalUrl = new URL(pathname, Astro.site ?? 'https://balukeawijaya.com').toString();
 const alternateFullUrl = new URL(resolvedAlternate, Astro.site ?? 'https://balukeawijaya.com').toString();
 const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://balukeawijaya.com').toString();
 const skipLabel = lang === 'id' ? 'Langsung ke konten utama' : 'Skip to main content';
+
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN?.trim();
+const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION?.trim();
+
+const legalServiceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: firmMeta.name,
+  url: 'https://balukeawijaya.com',
+  logo: 'https://balukeawijaya.com/images/logo.png',
+  image: 'https://balukeawijaya.com/images/gedung2.jpg',
+  telephone: '+62-21-50812001',
+  email: firmMeta.contact.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Menara 165 Lt. 4 Kav. 1, Jl. TB Simatupang, Cilandak Timur, Pasar Minggu',
+    addressLocality: 'Jakarta Selatan',
+    addressRegion: 'DKI Jakarta',
+    addressCountry: 'ID',
+  },
+};
+
+const jsonLdItems = [
+  legalServiceJsonLd,
+  ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
+];
 ---
 
 <!doctype html>
@@ -73,6 +75,7 @@ const skipLabel = lang === 'id' ? 'Langsung ke konten utama' : 'Skip to main con
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -86,10 +89,25 @@ const skipLabel = lang === 'id' ? 'Langsung ke konten utama' : 'Skip to main con
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {
+      jsonLdItems.map((item) => (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify(item).replace(/</g, '\\u003c')}
+        />
+      ))
+    }
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -97,6 +115,17 @@ const skipLabel = lang === 'id' ? 'Langsung ke konten utama' : 'Skip to main con
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap"
     />
+
+    {
+      cfAnalyticsToken && (
+        <script
+          defer
+          is:inline
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+        />
+      )
+    }
   </head>
   <body class="min-h-screen flex flex-col bg-bg text-ink">
     <a href="#main-content" class="skip-link">{skipLabel}</a>

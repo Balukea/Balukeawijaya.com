@@ -1,11 +1,14 @@
 ---
+import { routeMap, type Locale } from '../data/site';
+
 export interface Props {
-  lang?: 'id' | 'en';
+  lang?: Locale;
 }
 
 const { lang = 'id' } = Astro.props;
 
 const year = new Date().getFullYear();
+const routes = routeMap[lang];
 
 const copy =
   lang === 'id'
@@ -16,11 +19,11 @@ const copy =
         contactHeading: 'Konsultasi Langsung',
         rights: 'Seluruh hak dilindungi.',
         links: [
-          { label: 'Tentang Kami', href: '/tentang' },
-          { label: 'Layanan', href: '/layanan' },
-          { label: 'Partner', href: '/partner' },
-          { label: 'Berita', href: '/berita' },
-          { label: 'Kontak', href: '/kontak' },
+          { label: 'Kisah Pendiri', href: routes.founderStory },
+          { label: 'Tim Kami', href: routes.team },
+          { label: 'Layanan', href: routes.services },
+          { label: 'Berita', href: routes.news },
+          { label: 'Kontak', href: routes.contact },
         ],
       }
     : {
@@ -30,16 +33,16 @@ const copy =
         contactHeading: 'Direct Contact',
         rights: 'All rights reserved.',
         links: [
-          { label: 'About Us', href: '/en/about-us' },
-          { label: 'Services', href: '/en/services' },
-          { label: 'Partners', href: '/en/partners' },
-          { label: 'News', href: '/en/news' },
-          { label: 'Contact', href: '/en/contact' },
+          { label: 'Founder Story', href: routes.founderStory },
+          { label: 'Our Team', href: routes.team },
+          { label: 'Services', href: routes.services },
+          { label: 'News', href: routes.news },
+          { label: 'Contact', href: routes.contact },
         ],
       };
 ---
 
-<footer class="bg-stone border-t border-hairline editorial-rule">
+<footer class="bg-stone border-t border-hairline">
   <div class="mx-auto max-w-[1200px] px-5 sm:px-8 pt-8 pb-5 md:pt-9 md:pb-6">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
       <div class="md:col-span-4 space-y-2.5">

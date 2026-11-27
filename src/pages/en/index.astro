@@ -20,6 +20,6 @@ const news = (await getCollection('news', ({ data }) => data.lang === 'en'))
   alternateUrl="/"
 >
   <HomeHero lang="en" />
-  <HomeAboutSection lang="en" />
   <FeaturedNews lang="en" entries={news} />
+  <HomeAboutSection lang="en" />
 </BaseLayout>

@@ -1,0 +1,101 @@
+---
+import PageBanner from '../PageBanner.astro';
+import { routeMap, teamMembers, type Locale } from '../../data/site';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const routes = routeMap[lang];
+const pageTitle = lang === 'id' ? 'Tim Kami' : 'Our Team';
+const aboutTrailLabel = lang === 'id' ? 'Tentang Kami' : 'About Us';
+
+const copy =
+  lang === 'id'
+    ? {
+        heading: 'Tim Hukum Pendamping',
+        intro:
+          'Sebagai firma hukum boutique, setiap mandat ditangani oleh tim yang ringkas dan terkoordinasi langsung bersama Managing Partner, sehingga ketajaman analisis dan komunikasi tetap responsif.',
+        founderLink: 'Baca Kisah Pendiri & Managing Partner',
+        contactLink: 'Hubungi tim kami',
+      }
+    : {
+        heading: 'Legal Practice Team',
+        intro:
+          'As a boutique law firm, every mandate is handled by a focused team working directly alongside our Managing Partner, ensuring analytical rigor and responsive communication.',
+        founderLink: 'Read Managing Partner & Founder Story',
+        contactLink: 'Contact our team',
+      };
+---
+
+<PageBanner title={pageTitle} lang={lang} trail={[{ label: aboutTrailLabel }]} />
+
+<section class="bg-bg">
+  <div class="section-shell space-y-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div class="max-w-[44rem] space-y-3">
+        <span class="editorial-rule-short" aria-hidden="true"></span>
+        <h2 class="font-serif text-[length:var(--text-section)] leading-[1.18] font-normal tracking-[-0.02em] text-ink">
+          {copy.heading}
+        </h2>
+        <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed">
+          {copy.intro}
+        </p>
+      </div>
+      <a
+        href={routes.founderStory}
+        class="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-crimson hover:text-crimson-hover underline underline-offset-4 decoration-hairline hover:decoration-crimson shrink-0"
+      >
+        <span>{copy.founderLink}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <div data-reveal class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {
+        teamMembers.map((member) => (
+          <article class="bg-card border border-hairline p-[var(--space-card)]">
+            <div class="flex items-center gap-4">
+              {member.portrait ? (
+                <img
+                  src={member.portrait}
+                  alt={member.name}
+                  width="128"
+                  height="128"
+                  class="w-14 h-14 object-cover object-top border border-hairline bg-surface shrink-0"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  class="w-14 h-14 flex items-center justify-center bg-surface border border-hairline font-serif text-[1.125rem] text-crimson shrink-0"
+                >
+                  {member.initials}
+                </div>
+              )}
+
+              <div class="min-w-0">
+                <h3 class="font-serif text-[length:var(--text-heading)] leading-[1.25] font-normal tracking-[-0.015em] text-ink">
+                  {member.name}
+                </h3>
+                <p class="text-[length:var(--text-sm)] font-medium text-crimson mt-0.5">
+                  {member.role[lang]}
+                </p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+      <a
+        href={routes.contact}
+        class="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-crimson hover:text-crimson-hover underline underline-offset-4 decoration-hairline hover:decoration-crimson"
+      >
+        <span>{copy.contactLink}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>

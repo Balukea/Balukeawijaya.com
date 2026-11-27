@@ -20,7 +20,7 @@ const contactHref = routeMap[lang].contact;
 <PageBanner title={sections.servicesTitle} lang={lang} />
 
 <section class="bg-surface">
-  <div class="mx-auto max-w-[1200px] px-5 sm:px-8 py-14 md:py-20 space-y-10">
+  <div class="section-shell space-y-8">
     <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed max-w-[65ch]">
       {sections.servicesIntro}
     </p>
@@ -62,10 +62,10 @@ const contactHref = routeMap[lang].contact;
 </section>
 
 <section class="bg-surface">
-  <div data-reveal class="mx-auto max-w-[1200px] px-5 sm:px-8 py-14 md:py-20 space-y-10">
+  <div data-reveal class="section-shell space-y-8">
     <div class="max-w-[42rem] space-y-3">
       <span class="editorial-rule-short" aria-hidden="true"></span>
-      <h2 class="font-serif text-[length:var(--text-heading)] font-normal tracking-[-0.02em] text-ink">
+      <h2 class="font-serif text-[length:var(--text-section)] leading-[1.18] font-normal tracking-[-0.02em] text-ink">
         {sections.engagementTitle}
       </h2>
       <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed">
@@ -76,7 +76,7 @@ const contactHref = routeMap[lang].contact;
     <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-hairline border border-hairline">
       {
         engagementModels.map((model) => (
-          <article class="bg-card p-7 sm:p-9 flex flex-col justify-between gap-6">
+          <article class="bg-card p-[var(--space-card)] flex flex-col justify-between gap-6">
             <div class="space-y-4">
               <div class="space-y-1.5">
                 <h3 class="font-serif text-[length:var(--text-heading)] font-normal leading-[1.3] tracking-[-0.015em] text-ink">

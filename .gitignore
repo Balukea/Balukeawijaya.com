@@ -10,6 +10,9 @@ dist/
 .env.*
 !.env.example
 
+# Cloudflare build output
+.cloudflare/
+
 # OS & editor junk
 .DS_Store
 Thumbs.db

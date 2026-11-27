@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FounderStoryPageContent from '../components/sections/FounderStoryPageContent.astro';
+import { firmCopy } from '../data/site';
+---
+
+<BaseLayout
+  lang="id"
+  title="Kisah Pendiri & Tentang Kami | Balukea Wijaya & Partners"
+  description={firmCopy.id.about.lead}
+  transparentHeader={false}
+  alternateUrl="/en/founder-story"
+>
+  <FounderStoryPageContent lang="id" />
+</BaseLayout>

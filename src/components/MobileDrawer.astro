@@ -1,6 +1,8 @@
 ---
+import { mapToEn, mapToId, navigation, type Locale } from '../data/site';
+
 export interface Props {
-  lang?: 'id' | 'en';
+  lang?: Locale;
   alternateUrl?: string;
 }
 
@@ -9,55 +11,10 @@ const { lang = 'id', alternateUrl } = Astro.props;
 const pathname = Astro.url.pathname;
 const normalizedPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 
-const navItems =
-  lang === 'id'
-    ? [
-        { label: 'Tentang Kami', href: '/tentang' },
-        { label: 'Layanan', href: '/layanan' },
-        { label: 'Partner', href: '/partner' },
-        { label: 'Berita', href: '/berita' },
-        { label: 'Kontak', href: '/kontak' },
-      ]
-    : [
-        { label: 'About Us', href: '/en/about-us' },
-        { label: 'Services', href: '/en/services' },
-        { label: 'Partners', href: '/en/partners' },
-        { label: 'News', href: '/en/news' },
-        { label: 'Contact', href: '/en/contact' },
-      ];
+const navItems = navigation[lang];
 
 const isActive = (href: string) => {
   return normalizedPath === href || normalizedPath.startsWith(`${href}/`);
-};
-
-const idToEnMap: Record<string, string> = {
-  '/': '/en',
-  '/tentang': '/en/about-us',
-  '/layanan': '/en/services',
-  '/partner': '/en/partners',
-  '/berita': '/en/news',
-  '/kontak': '/en/contact',
-};
-
-const enToIdMap: Record<string, string> = {
-  '/en': '/',
-  '/en/about-us': '/tentang',
-  '/en/services': '/layanan',
-  '/en/partners': '/partner',
-  '/en/news': '/berita',
-  '/en/contact': '/kontak',
-};
-
-const mapToId = (path: string) => {
-  if (enToIdMap[path]) return enToIdMap[path];
-  if (path.startsWith('/en/news/')) return path.replace(/^\/en\/news\//, '/berita/');
-  return path.replace(/^\/en/, '') || '/';
-};
-
-const mapToEn = (path: string) => {
-  if (idToEnMap[path]) return idToEnMap[path];
-  if (path.startsWith('/berita/')) return path.replace(/^\/berita\//, '/en/news/');
-  return path === '/' ? '/en' : `/en${path}`;
 };
 
 const idHref = lang === 'id' ? normalizedPath : alternateUrl ?? mapToId(normalizedPath);
@@ -71,7 +28,7 @@ const closeLabel = lang === 'id' ? 'Tutup menu navigasi' : 'Close navigation men
   aria-label={lang === 'id' ? 'Menu navigasi' : 'Navigation menu'}
   class="mobile-drawer"
 >
-  <div class="drawer-panel flex flex-col justify-between bg-surface text-ink border-r border-hairline editorial-rule">
+  <div class="drawer-panel flex flex-col justify-between bg-surface text-ink border-r border-hairline">
     <div>
       <div class="flex items-center justify-between px-5 h-16 border-b border-hairline bg-surface">
         <a href={lang === 'en' ? '/en' : '/'} aria-label="Balukea Wijaya & Partners" class="flex items-center shrink-0">
@@ -94,7 +51,61 @@ const closeLabel = lang === 'id' ? 'Tutup menu navigasi' : 'Close navigation men
         <ul class="flex flex-col divide-y divide-hairline">
           {
             navItems.map((item) => {
-              const active = isActive(item.href);
+              if (item.children?.length) {
+                const groupActive = item.children.some((child) => isActive(child.href));
+                const submenuId = `drawer-submenu-${item.key}`;
+                return (
+                  <li class="py-1">
+                    <button
+                      type="button"
+                      aria-expanded={groupActive ? 'true' : 'false'}
+                      aria-controls={submenuId}
+                      class:list={[
+                        'drawer-nav-link drawer-submenu-trigger w-full flex items-center justify-between py-2.5 text-[1rem] font-medium cursor-pointer bg-transparent border-0 text-left',
+                        groupActive ? 'text-crimson' : 'text-ink hover:text-crimson',
+                      ]}
+                    >
+                      <span>{item.label}</span>
+                      <svg
+                        class="drawer-chevron w-4 h-4 text-ink-muted transition-transform duration-200"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 6l4 4 4-4" />
+                      </svg>
+                    </button>
+                    <ul
+                      id={submenuId}
+                      hidden={!groupActive}
+                      class="drawer-submenu-list pb-2.5 pl-4 ml-1 space-y-1 border-l border-hairline"
+                    >
+                      {item.children.map((child) => {
+                        const childActive = isActive(child.href);
+                        return (
+                          <li>
+                            <a
+                              href={child.href}
+                              aria-current={childActive ? 'page' : undefined}
+                              class:list={[
+                                'drawer-nav-link flex items-center justify-between py-2 text-[0.9375rem] font-medium',
+                                childActive ? 'text-crimson' : 'text-ink-secondary hover:text-crimson',
+                              ]}
+                            >
+                              <span>{child.label}</span>
+                              {childActive && <span class="w-1.5 h-1.5 bg-crimson" aria-hidden="true" />}
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                );
+              }
+
+              const active = item.href ? isActive(item.href) : false;
               return (
                 <li>
                   <a
@@ -197,6 +208,10 @@ const closeLabel = lang === 'id' ? 'Tutup menu navigasi' : 'Close navigation men
 
   .mobile-drawer::backdrop {
     background-color: rgb(20 20 19 / calc(var(--drawer-backdrop, 0) * 0.45));
+  }
+
+  .drawer-submenu-trigger[aria-expanded='true'] .drawer-chevron {
+    transform: rotate(180deg);
   }
 
   @supports (animation-timeline: scroll()) {
@@ -336,6 +351,18 @@ const closeLabel = lang === 'id' ? 'Tutup menu navigasi' : 'Close navigation men
       if (event.target === drawer) {
         closeDrawer();
       }
+    });
+
+    drawer.querySelectorAll('.drawer-submenu-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('aria-controls');
+        if (!targetId) return;
+        const submenu = document.getElementById(targetId);
+        if (!submenu) return;
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        submenu.hidden = isOpen;
+      });
     });
 
     drawer.querySelectorAll('a').forEach((link) => {

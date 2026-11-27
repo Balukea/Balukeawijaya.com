@@ -32,8 +32,8 @@ const filterOptions = [
 
 <PageBanner title={title} lang={lang} />
 
-<section class="bg-surface">
-  <div class="mx-auto max-w-[1200px] px-5 sm:px-8 py-12 md:py-14 space-y-8">
+<section class="bg-bg">
+  <div class="section-shell space-y-8">
     <p class="text-[length:var(--text-body)] text-ink-secondary leading-relaxed max-w-[65ch]">
       {intro}
     </p>
@@ -68,12 +68,8 @@ const filterOptions = [
         }
       </p>
     </fieldset>
-  </div>
-</section>
-
-<section class="bg-bg">
-  <div data-reveal class="mx-auto max-w-[1200px] px-5 sm:px-8 py-12 md:py-16">
-    <div id="news-list" class="divide-y divide-hairline border-y border-hairline bg-card">
+    <div data-reveal>
+      <div id="news-list" class="divide-y divide-hairline border-y border-hairline bg-card">
       {
         entries.map((entry) => {
           const href = `${newsBase}/${entry.data.urlSlug}`;
@@ -82,7 +78,7 @@ const filterOptions = [
             <article
               data-news-card
               data-practice={entry.data.practiceId}
-              class="p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10"
+              class="p-[var(--space-card)] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10"
             >
               <div class="lg:col-span-4 space-y-2">
                 <p class="text-[length:var(--text-sm)] text-ink-muted tabular-nums">
@@ -125,7 +121,7 @@ const filterOptions = [
       }
     </div>
 
-    <div id="news-empty" hidden class="bg-card border border-hairline p-8 sm:p-10 space-y-4">
+    <div id="news-empty" hidden class="bg-card border border-hairline p-[var(--space-card)] space-y-4">
       <p class="text-[length:var(--text-body)] text-ink-secondary">
         {
           lang === 'id'
@@ -141,6 +137,7 @@ const filterOptions = [
         <span aria-hidden="true">&rarr;</span>
       </a>
     </div>
+  </div>
   </div>
 </section>
 

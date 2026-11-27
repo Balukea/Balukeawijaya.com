@@ -9,7 +9,7 @@ practiceArea: "Hukum Ketenagakerjaan & Hubungan Industrial"
 practiceId: employment-industrial-relations
 publishedAt: 2026-10-08
 author: "Rizcki D.S.P. Balukea, S.H."
-authorRole: "Managing Partner & Co-Founder"
+authorRole: "Managing Partner & Founder"
 readingTime: "4 menit baca"
 tags:
   - Ketenagakerjaan

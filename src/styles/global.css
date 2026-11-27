@@ -17,10 +17,15 @@
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Strict 3-size body scale below hero */
+  /* Editorial typography scale below hero */
+  --text-section: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
   --text-heading: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
+
+  --space-section-y: clamp(2.5rem, 2rem + 1.5vw, 3.5rem);
+  --space-section-gap: clamp(1.5rem, 1.25rem + 0.75vw, 2rem);
+  --space-card: clamp(1.5rem, 1.25rem + 0.75vw, 2rem);
 }
 
 @theme {
@@ -38,9 +43,14 @@
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
+  --text-section: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
   --text-heading: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
+
+  --space-section-y: clamp(2.5rem, 2rem + 1.5vw, 3.5rem);
+  --space-section-gap: clamp(1.5rem, 1.25rem + 0.75vw, 2rem);
+  --space-card: clamp(1.5rem, 1.25rem + 0.75vw, 2rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -105,15 +115,28 @@
 }
 
 /* Signature editorial rule & prose utilities */
-.editorial-rule {
-  border-top: 2px solid var(--color-accent);
-}
-
 .editorial-rule-short {
   display: block;
   width: 3rem;
   height: 2px;
   background-color: var(--color-accent);
+}
+
+.section-shell {
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  padding-block: var(--space-section-y);
+}
+
+@media (min-width: 640px) {
+  .section-shell {
+    padding-inline: 2rem;
+  }
+}
+
+main > section:not(.page-banner, .home-hero) + section > .section-shell {
+  padding-block-start: 0;
 }
 
 .hairline-border {
@@ -131,6 +154,14 @@
   color: var(--color-text-secondary);
 }
 
+.editorial-prose > :first-child {
+  margin-block-start: 0;
+}
+
+.editorial-prose > :last-child {
+  margin-block-end: 0;
+}
+
 .editorial-prose h2 {
   font-family: var(--font-serif);
   font-size: var(--text-heading);
@@ -138,8 +169,11 @@
   line-height: 1.3;
   letter-spacing: -0.02em;
   color: var(--color-text);
-  margin-top: 2.25rem;
-  margin-bottom: 0.75rem;
+  margin-block-end: 0.75rem;
+}
+
+.editorial-prose h2:not(:first-child) {
+  margin-block-start: 2rem;
 }
 
 .editorial-prose h3 {
