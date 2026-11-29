@@ -1,5 +1,6 @@
 ---
 import PageBanner from '../PageBanner.astro';
+import PortraitPicture from '../PortraitPicture.astro';
 import { firmCopy, firmMeta, managingPartner, routeMap, type Locale } from '../../data/site';
 
 export interface Props {
@@ -20,14 +21,13 @@ const portraitSrc = managingPartner.portrait ?? '/images/partners/rizcki-balukea
     <article data-reveal class="bg-card border border-hairline p-[var(--space-card)]">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start pb-8 border-b border-hairline">
         <div class="md:col-span-5 lg:col-span-4 space-y-4">
-          <div class="w-full max-w-[260px] overflow-hidden border border-hairline bg-surface">
-            <img
+          <div class="w-full max-w-[260px] aspect-[4/5] overflow-hidden border border-hairline bg-surface">
+            <PortraitPicture
               src={portraitSrc}
               alt={managingPartner.name}
-              width="676"
-              height="796"
-              fetchpriority="high"
-              class="w-full aspect-[4/5] object-cover object-top block"
+              sizes="260px"
+              priority="high"
+              class="w-full h-full object-cover object-top block"
             />
           </div>
 

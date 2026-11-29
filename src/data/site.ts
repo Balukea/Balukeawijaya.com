@@ -589,37 +589,66 @@ export const founderPerspective: Record<
   },
 };
 
-/* Placeholder team roster — replace names and portraits with actual Lawyer profiles */
 export const teamMembers: TeamMember[] = [
   {
-    id: 'lawyer-1',
-    name: 'Nama Lawyer 1 (Draf)',
-    initials: 'L1',
+    id: 'adhittama-guruh-syahputra',
+    name: 'Adhittama Guruh Syahputra, S.H.',
+    initials: 'AG',
     role: {
-      id: 'Lawyer',
+      id: 'Pengacara',
       en: 'Lawyer',
     },
-    portrait: null,
+    portrait: '/images/team/adhittama-guruh-syahputra.jpg',
   },
   {
-    id: 'lawyer-2',
-    name: 'Nama Lawyer 2 (Draf)',
-    initials: 'L2',
+    id: 'ariyanto-nugroho',
+    name: 'Ariyanto Nugroho, S.H.',
+    initials: 'AN',
     role: {
-      id: 'Lawyer',
+      id: 'Pengacara',
       en: 'Lawyer',
     },
-    portrait: null,
+    portrait: '/images/team/ariyanto-nugroho.jpg',
   },
   {
-    id: 'lawyer-3',
-    name: 'Nama Lawyer 3 (Draf)',
-    initials: 'L3',
+    id: 'avio-ardianto-wicaksono',
+    name: 'Avio Ardianto Wicaksono, S.H.',
+    initials: 'AA',
     role: {
-      id: 'Lawyer',
+      id: 'Pengacara',
       en: 'Lawyer',
     },
-    portrait: null,
+    portrait: '/images/team/avio-ardianto-wicaksono.jpg',
+  },
+  {
+    id: 'dina-luthfika',
+    name: 'Dina Luthfika, S.H.',
+    initials: 'DL',
+    role: {
+      id: 'Pengacara',
+      en: 'Lawyer',
+    },
+    portrait: '/images/team/dina-luthfika.jpg',
+  },
+  {
+    id: 'rahmat-nur-najib',
+    name: 'Rahmat Nur Najib, S.H.',
+    initials: 'RN',
+    role: {
+      id: 'Pengacara',
+      en: 'Lawyer',
+    },
+    portrait: '/images/team/rahmat-nur-najib.jpg',
+  },
+  {
+    id: 'muhammad-balukea',
+    name: 'Muhammad H.T.B.S. Balukea, S.Ak.',
+    initials: 'MB',
+    role: {
+      id: 'Operasional & Keuangan',
+      en: 'Operations & Finance',
+    },
+    portrait: '/images/team/muhammad-balukea.jpg',
   },
 ];
 

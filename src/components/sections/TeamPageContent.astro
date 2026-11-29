@@ -1,5 +1,6 @@
 ---
 import PageBanner from '../PageBanner.astro';
+import PortraitPicture from '../PortraitPicture.astro';
 import { routeMap, teamMembers, type Locale } from '../../data/site';
 
 export interface Props {
@@ -14,14 +15,14 @@ const aboutTrailLabel = lang === 'id' ? 'Tentang Kami' : 'About Us';
 const copy =
   lang === 'id'
     ? {
-        heading: 'Tim Hukum Pendamping',
+        heading: 'Tim Praktik & Operasional',
         intro:
           'Sebagai firma hukum boutique, setiap mandat ditangani oleh tim yang ringkas dan terkoordinasi langsung bersama Managing Partner, sehingga ketajaman analisis dan komunikasi tetap responsif.',
         founderLink: 'Baca Kisah Pendiri & Managing Partner',
         contactLink: 'Hubungi tim kami',
       }
     : {
-        heading: 'Legal Practice Team',
+        heading: 'Practice & Operations Team',
         intro:
           'As a boutique law firm, every mandate is handled by a focused team working directly alongside our Managing Partner, ensuring analytical rigor and responsive communication.',
         founderLink: 'Read Managing Partner & Founder Story',
@@ -52,36 +53,36 @@ const copy =
       </a>
     </div>
 
-    <div data-reveal class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div data-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
       {
-        teamMembers.map((member) => (
-          <article class="bg-card border border-hairline p-[var(--space-card)]">
-            <div class="flex items-center gap-4">
+        teamMembers.map((member, index) => (
+          <article class="bg-card border border-hairline overflow-hidden flex flex-col">
+            <div class="w-full aspect-[4/5] overflow-hidden bg-surface border-b border-hairline">
               {member.portrait ? (
-                <img
+                <PortraitPicture
                   src={member.portrait}
                   alt={member.name}
-                  width="128"
-                  height="128"
-                  class="w-14 h-14 object-cover object-top border border-hairline bg-surface shrink-0"
+                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 46vw, 92vw"
+                  priority={index === 0 ? 'high' : index < 3 ? 'normal' : 'lazy'}
+                  class="w-full h-full object-cover object-top block"
                 />
               ) : (
                 <div
                   aria-hidden="true"
-                  class="w-14 h-14 flex items-center justify-center bg-surface border border-hairline font-serif text-[1.125rem] text-crimson shrink-0"
+                  class="w-full h-full flex items-center justify-center bg-surface font-serif text-[2.25rem] leading-none tracking-[-0.02em] text-crimson"
                 >
                   {member.initials}
                 </div>
               )}
+            </div>
 
-              <div class="min-w-0">
-                <h3 class="font-serif text-[length:var(--text-heading)] leading-[1.25] font-normal tracking-[-0.015em] text-ink">
-                  {member.name}
-                </h3>
-                <p class="text-[length:var(--text-sm)] font-medium text-crimson mt-0.5">
-                  {member.role[lang]}
-                </p>
-              </div>
+            <div class="flex-1 p-5 sm:p-6 space-y-1">
+              <h3 class="font-serif text-[length:var(--text-heading)] leading-[1.25] font-normal tracking-[-0.015em] text-ink">
+                {member.name}
+              </h3>
+              <p class="text-[length:var(--text-sm)] font-medium text-crimson">
+                {member.role[lang]}
+              </p>
             </div>
           </article>
         ))

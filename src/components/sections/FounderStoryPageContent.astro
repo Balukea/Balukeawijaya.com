@@ -1,5 +1,6 @@
 ---
 import PageBanner from '../PageBanner.astro';
+import PortraitPicture from '../PortraitPicture.astro';
 import {
   firmCopy,
   firmMeta,
@@ -30,14 +31,13 @@ const aboutTrailLabel = lang === 'id' ? 'Tentang Kami' : 'About Us';
   <div class="section-shell grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
     <aside class="lg:col-span-4 space-y-6">
       <div class="space-y-4">
-        <div class="w-full max-w-[260px] overflow-hidden border border-hairline bg-card">
-          <img
+        <div class="w-full max-w-[260px] aspect-[4/5] overflow-hidden border border-hairline bg-surface">
+          <PortraitPicture
             src={portraitSrc}
             alt={managingPartner.name}
-            width="676"
-            height="796"
-            fetchpriority="high"
-            class="w-full aspect-[4/5] object-cover object-top block"
+            sizes="260px"
+            priority="high"
+            class="w-full h-full object-cover object-top block"
           />
         </div>
 
