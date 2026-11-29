@@ -28,6 +28,21 @@ const copy =
         founderLink: 'Read Managing Partner & Founder Story',
         contactLink: 'Contact our team',
       };
+
+function splitNameWithDegree(fullName: string) {
+  const commaIdx = fullName.indexOf(',');
+  if (commaIdx === -1) return { prefix: '', tail: fullName, baseName: fullName, degree: '' };
+  const baseName = fullName.slice(0, commaIdx).trim();
+  const degree = fullName.slice(commaIdx + 1).trim();
+  const lastSpace = baseName.lastIndexOf(' ');
+  if (lastSpace === -1) return { prefix: '', tail: fullName, baseName, degree };
+  return {
+    prefix: baseName.slice(0, lastSpace),
+    tail: `${baseName.slice(lastSpace + 1)}, ${degree}`,
+    baseName,
+    degree,
+  };
+}
 ---
 
 <PageBanner title={pageTitle} lang={lang} trail={[{ label: aboutTrailLabel }]} />
@@ -55,37 +70,40 @@ const copy =
 
     <div data-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
       {
-        teamMembers.map((member, index) => (
-          <article class="bg-card border border-hairline overflow-hidden flex flex-col">
-            <div class="w-full aspect-[4/5] overflow-hidden bg-surface border-b border-hairline">
-              {member.portrait ? (
-                <PortraitPicture
-                  src={member.portrait}
-                  alt={member.name}
-                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 46vw, 92vw"
-                  priority={index === 0 ? 'high' : index < 3 ? 'normal' : 'lazy'}
-                  class="w-full h-full object-cover object-top block"
-                />
-              ) : (
-                <div
-                  aria-hidden="true"
-                  class="w-full h-full flex items-center justify-center bg-surface font-serif text-[2.25rem] leading-none tracking-[-0.02em] text-crimson"
-                >
-                  {member.initials}
-                </div>
-              )}
-            </div>
+        teamMembers.map((member, index) => {
+          const parts = splitNameWithDegree(member.name);
+          return (
+            <article class="bg-card border border-hairline overflow-hidden flex flex-col">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-surface border-b border-hairline">
+                {member.portrait ? (
+                  <PortraitPicture
+                    src={member.portrait}
+                    alt={member.name}
+                    sizes="(min-width: 1024px) 360px, (min-width: 640px) 46vw, 92vw"
+                    priority={index === 0 ? 'high' : index < 3 ? 'normal' : 'lazy'}
+                    class="w-full h-full object-cover object-top block"
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    class="w-full h-full flex items-center justify-center bg-surface font-serif text-[2.25rem] leading-none tracking-[-0.02em] text-crimson"
+                  >
+                    {member.initials}
+                  </div>
+                )}
+              </div>
 
-            <div class="flex-1 p-5 sm:p-6 space-y-1">
-              <h3 class="font-serif text-[length:var(--text-heading)] leading-[1.25] font-normal tracking-[-0.015em] text-ink">
-                {member.name}
-              </h3>
-              <p class="text-[length:var(--text-sm)] font-medium text-crimson">
-                {member.role[lang]}
-              </p>
-            </div>
-          </article>
-        ))
+              <div class="flex-1 flex flex-col justify-between gap-2.5 p-5 sm:p-6">
+                <h3 class="font-serif text-[1.25rem] leading-[1.3] font-normal tracking-[-0.015em] text-ink text-balance">
+                  {parts.prefix && <>{parts.prefix}{' '}</>}<span class="whitespace-nowrap">{parts.tail}</span>
+                </h3>
+                <p class="text-[length:var(--text-sm)] font-medium text-crimson">
+                  {member.role[lang]}
+                </p>
+              </div>
+            </article>
+          );
+        })
       }
     </div>
 
